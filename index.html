@@ -240,6 +240,14 @@
             <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0"></i>
             <span>Đơn hàng (<span id="navOrderCount" class="font-mono-num">0</span>)</span>
           </button>
+          <button type="button" class="nav-tab" data-tab="feedback">
+            <i data-lucide="images" class="w-4 h-4 shrink-0"></i>
+            <span>Ảnh khách khen (<span id="navFeedbackCount" class="font-mono-num">0</span>)</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="poster">
+            <i data-lucide="image-down" class="w-4 h-4 shrink-0"></i>
+            <span>Xuất bảng giá</span>
+          </button>
           <button type="button" class="nav-tab" data-tab="sync">
             <i data-lucide="arrow-left-right" class="w-4 h-4 shrink-0"></i>
             <span>Đồng bộ dữ liệu</span>
@@ -523,6 +531,74 @@
           </div>
         </div>
       </section>
+
+      <!-- ==================== PANEL: CUSTOMER FEEDBACK PHOTOS (#5) ==================== -->
+      <section id="panel-feedback" class="hidden space-y-5">
+        <div class="clay-card p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b" style="border-color: var(--border);">
+            <div>
+              <h2 class="font-display font-bold text-2xl">Ảnh Khách Khen Thật</h2>
+              <p class="text-xs mt-1" style="color: var(--text-muted);">Tải ảnh chụp màn hình tin nhắn Zalo/Facebook hoặc ảnh khách bổ bưởi để hiển thị ở mục <strong>Khách Khen Thật</strong> trên web bán hàng.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="exportFeedbackBtn" class="btn-ghost px-3.5 py-2 text-xs">Xuất JSON ảnh</button>
+              <button type="button" id="clearFeedbackBtn" class="btn-ghost px-3.5 py-2 text-xs" style="color: var(--danger);">Xóa tất cả</button>
+            </div>
+          </div>
+
+          <form id="feedbackUploadForm" class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end">
+            <div class="md:col-span-5">
+              <label for="fbPhotoInput" class="block text-xs font-semibold mb-1.5">Chọn ảnh phản hồi (JPG / PNG / WebP) *</label>
+              <input id="fbPhotoInput" type="file" accept="image/*" required class="field-input text-xs py-2" />
+            </div>
+            <div class="md:col-span-5">
+              <label for="fbCaptionInput" class="block text-xs font-semibold mb-1.5">Chú thích ngắn (không bắt buộc)</label>
+              <input id="fbCaptionInput" type="text" placeholder="VD: Khách Hà Nội bổ bưởi đỏ Tân Lạc ngọt đậm" class="field-input text-xs" />
+            </div>
+            <div class="md:col-span-2">
+              <button type="submit" class="btn-3d btn-3d-primary w-full py-2.5 text-xs">Đăng ảnh</button>
+            </div>
+          </form>
+
+          <div id="feedbackAdminGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 pt-2"></div>
+        </div>
+      </section>
+
+      <!-- ==================== PANEL: DAILY PRICE POSTER (#6) ==================== -->
+      <section id="panel-poster" class="hidden space-y-5">
+        <div class="clay-card p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="pb-3 border-b" style="border-color: var(--border);">
+              <h2 class="font-display font-bold text-2xl">Xuất Ảnh Bảng Giá</h2>
+              <p class="text-xs mt-1" style="color: var(--text-muted);">Tự ghép toàn bộ sản phẩm &amp; giá hiện có trong kho thành ảnh bảng giá đẹp (1080×1350) để đăng Facebook / Zalo mỗi ngày.</p>
+            </div>
+            <div>
+              <label for="posterTitleInput" class="block text-xs font-semibold mb-1.5">Tiêu đề phụ</label>
+              <input id="posterTitleInput" type="text" value="BẢNG GIÁ BƯỞI HÔM NAY" class="field-input text-sm font-semibold" />
+            </div>
+            <div>
+              <label for="posterNoteInput" class="block text-xs font-semibold mb-1.5">Ghi chú đợt cắt</label>
+              <input id="posterNoteInput" type="text" value="Cắt tươi theo đơn • Bao ăn 1 đổi 1 tận nhà" class="field-input text-xs" />
+            </div>
+            <div>
+              <label for="posterPhoneInput" class="block text-xs font-semibold mb-1.5">SĐT / Zalo hiển thị trên ảnh</label>
+              <input id="posterPhoneInput" type="text" value="0976.388.240" class="field-input font-mono-num text-sm" />
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <button type="button" id="refreshPosterBtn" class="btn-ghost flex-1 py-2.5 text-xs">↻ Cập nhật xem trước</button>
+              <button type="button" id="downloadPosterBtn" class="btn-3d btn-3d-primary flex-1 py-2.5 text-xs">⬇ Tải ảnh PNG</button>
+            </div>
+            <p class="text-[11px] leading-relaxed" style="color: var(--text-muted);">
+              Mẹo: Khi thay đổi giá ở mục <strong>Kho bưởi</strong>, quay lại đây bấm <strong>Cập nhật xem trước</strong> rồi tải về đăng bài ngay.
+            </p>
+          </div>
+          <div class="lg:col-span-7 flex flex-col items-center">
+            <div class="w-full max-w-[420px] rounded-2xl overflow-hidden border shadow-md" style="border-color: var(--border); background: #FAF7F0;">
+              <canvas id="pricePosterCanvas" width="1080" height="1350" class="w-full h-auto block"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -758,7 +834,7 @@
 
       function switchTab(tab) {
         state.activeTab = tab;
-        ['add', 'inventory', 'orders', 'sync'].forEach(t => {
+        ['add', 'inventory', 'orders', 'feedback', 'poster', 'sync'].forEach(t => {
           const panel = document.getElementById('panel-' + t);
           if (panel) panel.classList.toggle('hidden', t !== tab);
         });
@@ -767,6 +843,8 @@
         });
         if (tab === 'inventory') renderInventory();
         if (tab === 'orders') renderOrders();
+        if (tab === 'feedback') renderFeedbackAdmin();
+        if (tab === 'poster') drawPricePoster();
       }
 
       function renderKPIs() {
@@ -1397,6 +1475,247 @@
       renderPresets();
       renderLivePreview();
       if (window.lucide) window.lucide.createIcons();
+      /* ==================== CUSTOMER FEEDBACK PHOTOS (#5) ==================== */
+      const FEEDBACK_KEY = 'buoi_tuanson_feedback_v1';
+      let feedbackPhotos = [];
+      try {
+        const rawFb = localStorage.getItem(FEEDBACK_KEY);
+        if (rawFb) feedbackPhotos = JSON.parse(rawFb);
+        if (!Array.isArray(feedbackPhotos)) feedbackPhotos = [];
+      } catch (_) {
+        feedbackPhotos = [];
+      }
+
+      function saveFeedbackPhotos() {
+        try {
+          localStorage.setItem(FEEDBACK_KEY, JSON.stringify(feedbackPhotos));
+        } catch (err) {
+          showToast('Bộ nhớ trình duyệt gần đầy, hãy xóa bớt ảnh cũ nhé.');
+        }
+        const badge = document.getElementById('navFeedbackCount');
+        if (badge) badge.textContent = String(feedbackPhotos.length);
+      }
+
+      function renderFeedbackAdmin() {
+        const badge = document.getElementById('navFeedbackCount');
+        if (badge) badge.textContent = String(feedbackPhotos.length);
+        const grid = document.getElementById('feedbackAdminGrid');
+        if (!grid) return;
+        if (!feedbackPhotos.length) {
+          grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs border border-dashed rounded-2xl" style="border-color: var(--border-strong); color: var(--text-muted);">Chưa có ảnh khách khen nào. Chọn ảnh ở form trên rồi bấm <strong>Đăng ảnh</strong>.</div>`;
+          return;
+        }
+        grid.innerHTML = feedbackPhotos.map(item => `
+          <div class="rounded-2xl overflow-hidden border flex flex-col justify-between" style="background: var(--bg-page); border-color: var(--border);">
+            <img src="${item.image}" alt="${item.caption || 'Phản hồi khách hàng'}" class="w-full h-40 object-cover" />
+            <div class="p-2.5 flex items-center justify-between gap-2 text-xs">
+              <span class="truncate" style="color: var(--text-secondary);">${item.caption || 'Ảnh phản hồi'}</span>
+              <button type="button" data-del-fb="${item.id}" class="shrink-0 font-bold cursor-pointer" style="color: var(--danger);">Xóa</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function compressImageFile(file, maxW, quality) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = reject;
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = reject;
+            img.onload = () => {
+              const scale = img.width > maxW ? (maxW / img.width) : 1;
+              const cw = Math.round(img.width * scale);
+              const ch = Math.round(img.height * scale);
+              const c = document.createElement('canvas');
+              c.width = cw;
+              c.height = ch;
+              c.getContext('2d').drawImage(img, 0, 0, cw, ch);
+              resolve(c.toDataURL('image/jpeg', quality));
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      const fbForm = document.getElementById('feedbackUploadForm');
+      if (fbForm) {
+        fbForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const fileInput = document.getElementById('fbPhotoInput');
+          const file = fileInput && fileInput.files && fileInput.files[0];
+          if (!file) return;
+          const caption = (document.getElementById('fbCaptionInput').value || '').trim();
+          try {
+            const dataUrl = await compressImageFile(file, 900, 0.78);
+            const item = { id: 'fb-' + Date.now().toString(36), image: dataUrl, caption, date: new Date().toISOString() };
+            feedbackPhotos.unshift(item);
+            saveFeedbackPhotos();
+            renderFeedbackAdmin();
+            fbForm.reset();
+            showToast('Đã thêm ảnh khách khen vào web!');
+          } catch (_) {
+            showToast('Không thể đọc file ảnh này, hãy thử ảnh JPG/PNG khác.');
+          }
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-del-fb]');
+        if (delBtn) {
+          const id = delBtn.dataset.delFb;
+          feedbackPhotos = feedbackPhotos.filter(x => x.id !== id);
+          saveFeedbackPhotos();
+          renderFeedbackAdmin();
+          showToast('Đã xóa ảnh phản hồi.');
+        }
+      });
+
+      const exportFbBtn = document.getElementById('exportFeedbackBtn');
+      if (exportFbBtn) {
+        exportFbBtn.addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(feedbackPhotos, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'feedback-buoi-tuan-son.json';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+      }
+
+      const clearFbBtn = document.getElementById('clearFeedbackBtn');
+      if (clearFbBtn) {
+        clearFbBtn.addEventListener('click', () => {
+          if (!feedbackPhotos.length) return;
+          feedbackPhotos = [];
+          saveFeedbackPhotos();
+          renderFeedbackAdmin();
+          showToast('Đã xóa toàn bộ ảnh phản hồi.');
+        });
+      }
+
+      /* ==================== DAILY PRICE POSTER CANVAS (#6) ==================== */
+      function drawRoundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function drawPricePoster() {
+        const canvas = document.getElementById('pricePosterCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width;
+        const H = canvas.height;
+        const subTitle = (document.getElementById('posterTitleInput').value || 'BẢNG GIÁ BƯỞI HÔM NAY').trim();
+        const note = (document.getElementById('posterNoteInput').value || 'Cắt tươi theo đơn • Bao ăn 1 đổi 1 tận nhà').trim();
+        const phone = (document.getElementById('posterPhoneInput').value || '0976.388.240').trim();
+        const today = new Date();
+        const dateStr = `${String(today.getDate()).padStart(2, '0')}/${String(today.getMonth() + 1).padStart(2, '0')}/${today.getFullYear()}`;
+
+        ctx.fillStyle = '#FAF7F0';
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = '#1B4332';
+        ctx.lineWidth = 14;
+        drawRoundRect(ctx, 34, 34, W - 68, H - 68, 46);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#D9D0BE';
+        ctx.lineWidth = 3;
+        drawRoundRect(ctx, 56, 56, W - 112, H - 112, 34);
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#1B4332';
+        ctx.font = 'bold 68px "Playfair Display", Georgia, serif';
+        ctx.fillText('Bưởi Tuấn Sơn', W / 2, 155);
+
+        ctx.fillStyle = '#B46E14';
+        ctx.font = 'bold 28px "Be Vietnam Pro", Arial, sans-serif';
+        ctx.fillText(subTitle, W / 2, 212);
+
+        ctx.fillStyle = '#1B4332';
+        drawRoundRect(ctx, W / 2 - 175, 236, 350, 50, 25);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '600 24px "Be Vietnam Pro", Arial, sans-serif';
+        ctx.fillText(`Cập nhật ngày ${dateStr}`, W / 2, 270);
+
+        const list = (products || []).slice(0, 7);
+        let y = 340;
+        const rowH = list.length <= 5 ? 124 : 98;
+        list.forEach((p) => {
+          ctx.fillStyle = '#FFFFFF';
+          drawRoundRect(ctx, 90, y, W - 180, rowH - 16, 22);
+          ctx.fill();
+          ctx.strokeStyle = '#E6DFD0';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#1B4332';
+          ctx.font = 'bold 31px "Be Vietnam Pro", Arial, sans-serif';
+          ctx.fillText(String(p.name || 'Bưởi Tuấn Sơn').slice(0, 30), 122, y + (rowH <= 100 ? 38 : 46));
+
+          ctx.fillStyle = '#6B7870';
+          ctx.font = '500 21px "Be Vietnam Pro", Arial, sans-serif';
+          ctx.fillText(`${p.categoryLabel || 'Đặc sản'} • ${p.unit || ''}`.slice(0, 40), 122, y + (rowH <= 100 ? 68 : 80));
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#1B4332';
+          ctx.font = 'bold 34px "JetBrains Mono", monospace';
+          ctx.fillText(`${formatVND(p.price)}${getPriceUnitLabel(p)}`, W - 122, y + (rowH <= 100 ? 44 : 52));
+
+          if (p.originalPrice && p.originalPrice > p.price) {
+            ctx.fillStyle = '#999999';
+            ctx.font = '500 20px "JetBrains Mono", monospace';
+            ctx.fillText(`${formatVND(p.originalPrice)}${getPriceUnitLabel(p)}`, W - 122, y + (rowH <= 100 ? 70 : 82));
+          }
+          y += rowH;
+        });
+
+        const fy = H - 205;
+        ctx.fillStyle = '#1B4332';
+        drawRoundRect(ctx, 90, fy, W - 180, 128, 28);
+        ctx.fill();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#F4B951';
+        ctx.font = 'bold 26px "Be Vietnam Pro", Arial, sans-serif';
+        ctx.fillText(note.slice(0, 52), W / 2, fy + 48);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 38px "JetBrains Mono", monospace';
+        ctx.fillText(`Zalo / SĐT: ${phone}`, W / 2, fy + 98);
+      }
+
+      ['posterTitleInput', 'posterNoteInput', 'posterPhoneInput'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', drawPricePoster);
+      });
+      const refreshPosterBtn = document.getElementById('refreshPosterBtn');
+      if (refreshPosterBtn) refreshPosterBtn.addEventListener('click', drawPricePoster);
+      const downloadPosterBtn = document.getElementById('downloadPosterBtn');
+      if (downloadPosterBtn) {
+        downloadPosterBtn.addEventListener('click', () => {
+          drawPricePoster();
+          const canvas = document.getElementById('pricePosterCanvas');
+          const a = document.createElement('a');
+          a.href = canvas.toDataURL('image/png');
+          a.download = 'bang-gia-buoi-tuan-son.png';
+          a.click();
+          showToast('Đã tải ảnh bảng giá hôm nay!');
+        });
+      }
+
+      renderFeedbackAdmin();
       syncFromSheet(false);
     })();
   </script>
