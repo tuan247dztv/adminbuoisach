@@ -202,7 +202,46 @@
   </style>
 </head>
 <body>
-  <div class="min-h-screen flex flex-col lg:flex-row">
+  <!-- ==================== ADMIN LOGIN GATE ==================== -->
+  <div id="adminLoginOverlay" class="fixed inset-0 z-[200] flex items-center justify-center p-4" style="background: var(--bg-page);">
+    <div class="clay-card w-full max-w-md p-7 sm:p-8 space-y-6">
+      <div class="flex flex-col items-center text-center space-y-2.5">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-sm" style="background: var(--accent);">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-2xl">Bưởi Tuấn Sơn</h1>
+          <p class="text-xs uppercase tracking-widest font-bold mt-0.5" style="color: var(--accent-warm);">Đăng nhập trang quản trị</p>
+        </div>
+      </div>
+
+      <form id="adminLoginForm" class="space-y-4">
+        <div>
+          <label for="loginUser" class="block text-xs font-semibold mb-1.5">Tài khoản</label>
+          <input id="loginUser" type="text" required autocomplete="username" placeholder="admin" class="field-input" />
+        </div>
+        <div>
+          <label for="loginPass" class="block text-xs font-semibold mb-1.5">Mật khẩu</label>
+          <div class="relative">
+            <input id="loginPass" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu quản trị" class="field-input pr-12" />
+            <button type="button" id="toggleLoginPassBtn" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold cursor-pointer" style="color: var(--text-muted);" aria-label="Hiện mật khẩu">Hiện</button>
+          </div>
+        </div>
+        <label class="flex items-center gap-2 text-xs cursor-pointer select-none" style="color: var(--text-secondary);">
+          <input id="loginRemember" type="checkbox" class="rounded" />
+          <span>Ghi nhớ đăng nhập trên thiết bị này</span>
+        </label>
+        <div id="loginErrorMsg" class="hidden text-xs font-semibold rounded-xl px-3 py-2" style="background: rgba(220, 38, 38, 0.08); color: #DC2626;"></div>
+        <button type="submit" class="btn-3d btn-3d-primary w-full py-3 text-sm font-semibold">Đăng nhập Admin</button>
+      </form>
+
+      <p class="text-[11px] text-center leading-relaxed" style="color: var(--text-muted);">
+        Để bảo mật tuyệt đối khi ghi dữ liệu lên Google Sheets, hãy giữ kín <strong>ADMIN_SECRET</strong> trong mục <em>Đồng bộ dữ liệu</em>.
+      </p>
+    </div>
+  </div>
+
+  <div id="adminAppShell" class="hidden min-h-screen flex flex-col lg:flex-row">
     <!-- ==================== SIDEBAR ==================== -->
     <aside class="lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-r p-4 lg:p-5 flex flex-col justify-between gap-4" style="background: var(--bg-surface); border-color: var(--border);">
       <div class="space-y-5">
@@ -266,6 +305,10 @@
         </p>
         <button type="button" id="sidebarRefreshBtn" class="btn-ghost w-full py-1.5 text-xs">↻ Tải lại từ Sheet</button>
       </div>
+      <button type="button" id="adminLogoutBtn" class="btn-ghost w-full py-2 text-xs font-semibold flex items-center justify-center gap-1.5" style="color: var(--danger);">
+        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+        <span>Đăng xuất</span>
+      </button>
     </aside>
 
     <!-- ==================== MAIN CONTENT ==================== -->
@@ -1552,7 +1595,85 @@
             const item = { id: 'fb-' + Date.now().toString(36), image: dataUrl, caption, date: new Date().toISOString() };
             feedbackPhotos.unshift(item);
             saveFeedbackPhotos();
-            renderFeedbackAdmin();
+            /* ==================== ADMIN LOGIN GATE (SHA-256) ==================== */
+      const ADMIN_USER = 'admin';
+      // SHA-256 của mật khẩu mặc định: buoituanson2026
+      const ADMIN_PASS_HASH = 'e36a3b1d1af3b4918048676f687cad08889ab963b5759a3d09a217f36d3d6242';
+      const AUTH_KEY = 'buoi_tuanson_admin_auth_v1';
+
+      async function sha256Hex(text) {
+        if (window.crypto && window.crypto.subtle) {
+          const data = new TextEncoder().encode(text);
+          const hashBuf = await window.crypto.subtle.digest('SHA-256', data);
+          return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        return text;
+      }
+
+      function unlockAdminUI() {
+        const overlay = document.getElementById('adminLoginOverlay');
+        const shell = document.getElementById('adminAppShell');
+        if (overlay) overlay.classList.add('hidden');
+        if (shell) shell.classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function lockAdminUI() {
+        sessionStorage.removeItem(AUTH_KEY);
+        localStorage.removeItem(AUTH_KEY);
+        const overlay = document.getElementById('adminLoginOverlay');
+        const shell = document.getElementById('adminAppShell');
+        if (shell) shell.classList.add('hidden');
+        if (overlay) overlay.classList.remove('hidden');
+        const err = document.getElementById('loginErrorMsg');
+        if (err) err.classList.add('hidden');
+      }
+
+      const savedAuth = sessionStorage.getItem(AUTH_KEY) || localStorage.getItem(AUTH_KEY);
+      if (savedAuth === ADMIN_PASS_HASH) {
+        unlockAdminUI();
+      }
+
+      const togglePassBtn = document.getElementById('toggleLoginPassBtn');
+      if (togglePassBtn) {
+        togglePassBtn.addEventListener('click', () => {
+          const inp = document.getElementById('loginPass');
+          if (!inp) return;
+          const isPwd = inp.type === 'password';
+          inp.type = isPwd ? 'text' : 'password';
+          togglePassBtn.textContent = isPwd ? 'Ẩn' : 'Hiện';
+        });
+      }
+
+      const loginForm = document.getElementById('adminLoginForm');
+      if (loginForm) {
+        loginForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const u = (document.getElementById('loginUser').value || '').trim();
+          const p = document.getElementById('loginPass').value || '';
+          const remember = document.getElementById('loginRemember').checked;
+          const err = document.getElementById('loginErrorMsg');
+          const hash = await sha256Hex(p);
+          if (u === ADMIN_USER && hash === ADMIN_PASS_HASH) {
+            sessionStorage.setItem(AUTH_KEY, hash);
+            if (remember) localStorage.setItem(AUTH_KEY, hash);
+            loginForm.reset();
+            if (err) err.classList.add('hidden');
+            unlockAdminUI();
+            showToast('Đăng nhập quản trị thành công!');
+          } else {
+            if (err) {
+              err.textContent = 'Sai tài khoản hoặc mật khẩu. Vui lòng thử lại.';
+              err.classList.remove('hidden');
+            }
+          }
+        });
+      }
+
+      const logoutBtn = document.getElementById('adminLogoutBtn');
+      if (logoutBtn) logoutBtn.addEventListener('click', lockAdminUI);
+
+      renderFeedbackAdmin();
             fbForm.reset();
             showToast('Đã thêm ảnh khách khen vào web!');
           } catch (_) {
