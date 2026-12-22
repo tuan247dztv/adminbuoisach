@@ -396,7 +396,7 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               <div>
                 <label for="fBadge" class="block text-xs font-semibold mb-1.5">Nhãn nổi bật trên ảnh</label>
                 <input id="fBadge" type="text" value="Mới thu hoạch" class="field-input" />
@@ -408,6 +408,10 @@
                   <option value="warm">Vàng mật ong</option>
                   <option value="ruby">Hồng ngọc ruby</option>
                 </select>
+              </div>
+              <div>
+                <label for="fStock" class="block text-xs font-semibold mb-1.5">Số lượng còn lại</label>
+                <input id="fStock" type="number" min="0" step="1" placeholder="Để trống = sẵn hàng" class="field-input font-mono-num" />
               </div>
             </div>
 
@@ -972,6 +976,14 @@
         const brix = Number(document.getElementById('fBrix').value) || 12.8;
         const badge = document.getElementById('fBadge').value.trim() || 'Mới thu hoạch';
         const tone = document.getElementById('fBadgeTone').value;
+        const stockRaw = document.getElementById('fStock').value.trim();
+        const stockVal = stockRaw === '' ? null : Math.max(0, Math.round(Number(stockRaw)));
+        const unitShort = priceUnit.replace(/^\//, '') || 'kg';
+        const stockPreviewBadge = stockVal === null ? '' : (
+          stockVal === 0
+            ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold" style="background: rgba(184,67,85,0.12); color: #B84355;">Hết hàng</span>`
+            : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background: ${stockVal <= 5 ? 'rgba(217,119,6,0.14)' : 'var(--accent-soft)'}; color: ${stockVal <= 5 ? '#B45309' : 'var(--accent)'};">${stockVal <= 5 ? 'Sắp hết: ' : ''}Còn ${stockVal} ${unitShort}</span>`
+        );
         const desc = document.getElementById('fShortDesc').value.trim() || 'Mô tả hương vị, độ giòn ngọt và đặc trưng thu hoạch tại vườn Tuấn Sơn sẽ hiển thị ở đây.';
 
         document.getElementById('livePreviewCard').innerHTML = `
@@ -983,6 +995,7 @@
           <div class="p-5 space-y-3">
             <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-warm);">${previewCatLabel} • ${unit}</div>
             <h3 class="font-display font-bold text-xl leading-snug m-0">${name}</h3>
+            ${stockPreviewBadge ? `<div>${stockPreviewBadge}</div>` : ''}
             <p class="text-xs leading-relaxed m-0" style="color: var(--text-muted);">${desc}</p>
             <div class="pt-3 border-t flex items-center justify-between" style="border-color: var(--border);">
               <div>
@@ -1025,6 +1038,9 @@
                     <span class="font-mono-num font-bold" style="color: var(--accent);">${formatVND(p.price)}${getPriceUnitLabel(p)}</span>
                     <span>•</span>
                     <span class="font-mono-num">Brix ${Number(p.brix).toFixed(1)}°</span>
+                    ${(p.stock !== null && p.stock !== undefined && p.stock !== '')
+                      ? `<span>•</span><span class="font-mono-num font-semibold" style="color: ${Number(p.stock) === 0 ? '#B84355' : (Number(p.stock) <= 5 ? '#B45309' : 'var(--accent)')};">${Number(p.stock) === 0 ? 'Hết hàng' : `Còn ${Number(p.stock)} ${getPriceUnitLabel(p).replace(/^\//, '') || 'kg'}`}</span>`
+                      : ''}
                   </div>
                 </div>
               </div>
@@ -1103,6 +1119,7 @@
         document.getElementById('fBrix').value = p.brix;
         document.getElementById('fBadge').value = p.badge || '';
         document.getElementById('fBadgeTone').value = p.badgeTone || 'green';
+        document.getElementById('fStock').value = (p.stock !== null && p.stock !== undefined && p.stock !== '') ? p.stock : '';
         document.getElementById('fShortDesc').value = p.shortDesc;
         document.getElementById('fStorage').value = p.storage || '';
         document.getElementById('fImageUrl').value = p.image.startsWith('http') ? p.image : '';
@@ -1147,7 +1164,7 @@
         if (isCustom) customInput.focus();
       });
 
-      ['fName', 'fCategory', 'fCustomCategory', 'fUnit', 'fPrice', 'fPriceUnit', 'fOrigPrice', 'fBrix', 'fBadge', 'fBadgeTone', 'fShortDesc'].forEach(id => {
+      ['fName', 'fCategory', 'fCustomCategory', 'fUnit', 'fPrice', 'fPriceUnit', 'fOrigPrice', 'fBrix', 'fBadge', 'fBadgeTone', 'fStock', 'fShortDesc'].forEach(id => {
         const el = document.getElementById(id);
         el.addEventListener('input', renderLivePreview);
         el.addEventListener('change', renderLivePreview);
@@ -1223,6 +1240,8 @@
         const brix = Math.min(20, Math.max(8, Number(document.getElementById('fBrix').value) || 12.5));
         const badge = document.getElementById('fBadge').value.trim() || 'Mới thu hoạch';
         const badgeTone = document.getElementById('fBadgeTone').value;
+        const stockRaw = document.getElementById('fStock').value.trim();
+        const stock = stockRaw === '' ? null : Math.max(0, Math.round(Number(stockRaw)));
         const shortDesc = document.getElementById('fShortDesc').value.trim();
         const storage = document.getElementById('fStorage').value.trim() || 'Bảo quản nơi khô thoáng mát.';
 
@@ -1238,6 +1257,7 @@
           brix,
           badge,
           badgeTone,
+          stock,
           image: state.selectedImage,
           shortDesc,
           fullDesc: shortDesc,
