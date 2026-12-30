@@ -824,6 +824,7 @@ Sau khi chỉnh sửa, kiểm tra trạng thái đồng bộ trước khi rời 
           </div>
           <button type="button" id="addSampleOrderBtn" class="btn-ghost px-4 py-2 text-xs">+ Tạo đơn hàng</button>
         </div>
+<div class="keyPanel" id="orderGate"><span>Đơn hàng cần mã quản trị để xem.</span><button type="button" id="loadPrivate">Mở danh sách đơn</button></div>
 <form id="manual" class="manualGrid hidden">
  <label>Tên khách hàng<input class="field-input" required name="name" maxlength="100"></label>
  <label>Số điện thoại<input class="field-input" type="tel" name="phone" required maxlength="20"></label>
@@ -849,7 +850,7 @@ Sau khi chỉnh sửa, kiểm tra trạng thái đồng bộ trước khi rời 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 class="font-display font-bold text-2xl">Kết nối Google Sheets</h2>
-              <p class="text-xs">Tải lại dữ liệu chỉ đọc từ Sheets. Để ghi, nhập mã và bấm Lưu cấu hình API hoặc nhập ngay khi lưu sản phẩm.</p>
+              <p class="text-xs">Nhập ADMIN_SECRET và chọn Lưu &amp; kiểm tra mã để xác minh kết nối mà không thay đổi sản phẩm.</p>
             </div>
             <button type="button" id="syncNowBtn" class="btn-3d btn-3d-primary px-4 py-2 text-xs shrink-0">↻ Tải lại dữ liệu</button>
           </div>
@@ -863,8 +864,8 @@ Sau khi chỉnh sửa, kiểm tra trạng thái đồng bộ trước khi rời 
 <input id="cfgSecret" type="password" autocomplete="off" placeholder="Nhập mã quản trị" class="field-input" /><small>Mã ghi dữ liệu của Apps Script có thể khác mật khẩu đăng nhập. Nhập lại sau khi tải lại trang.</small>
             </div>
           </div>
-          <div class="flex flex-wrap gap-2.5 pt-1">
-            <button type="button" id="saveApiCfgBtn" class="btn-ghost px-4 py-2 text-xs">Lưu cấu hình API</button>
+          <p id="verifyNote" role="status" class="keyPanel"></p><div class="flex flex-wrap gap-2.5 pt-1">
+            <button type="button" id="saveApiCfgBtn" class="btn-3d btn-3d-primary px-4 py-2 text-xs">Lưu &amp; kiểm tra mã</button>
             <button type="button" id="seedSheetBtn" class="btn-ghost px-4 py-2 text-xs" style="color: var(--accent);">+ Đẩy 6 SP mẫu lên Google Sheets</button>
           </div>
         </div>
@@ -992,8 +993,8 @@ Sau khi chỉnh sửa, kiểm tra trạng thái đồng bộ trước khi rời 
     <label for="accessKey">Mã quản trị (ADMIN_SECRET)</label>
     <input id="accessKey" type="password" class="field-input" autocomplete="off" spellcheck="false" required placeholder="Nhập mã của Apps Script">
     <small>Mã chỉ dùng trong tab này đến khi tải lại hoặc đăng xuất.</small>
-    <details><summary>Tìm mã ở đâu?</summary><p>Mở bảng tính của vườn → Tiện ích → Apps Script → biểu tượng &lt;&gt;. Tìm ADMIN_SECRET hoặc đoạn kiểm tra secret trong doPost. Nếu mã nguồn dùng getScriptProperties(), kiểm tra tên thuộc tính tương ứng trong Cài đặt dự án. Không dùng ID tập lệnh làm mã.</p></details>
-    <div class="actions"><button type="button" id="accessCancel" class="btn-ghost">Hủy</button><button type="submit" id="accessGo" class="btn-3d btn-3d-primary">Tiếp tục</button></div>
+    <details><summary>Tìm mã ở đâu?</summary><p>Mở Google Sheets → Tiện ích → Apps Script. Chạy caiDatVuon một lần, vào Cài đặt dự án → Thuộc tính của tập lệnh và sao chép giá trị ADMIN_SECRET. Nếu vừa thay Code.gs, cập nhật bản triển khai cũ lên phiên bản mới.</p></details>
+<div class="actions"><button type="button" id="accessCancel" class="btn-ghost">Hủy</button><button type="submit" id="accessGo" class="btn-3d btn-3d-primary">Tiếp tục</button></div>
   </form>
 </dialog>
 <div id="toastStack" class="toast-stack" aria-live="polite"></div>
@@ -1123,7 +1124,7 @@ Sau khi chỉnh sửa, kiểm tra trạng thái đồng bộ trước khi rời 
       ];
 
       let products = DEFAULT_PRODUCTS.map(p => ({ ...p, profile: { ...p.profile } }));
-      let orders = [];
+      let orders = [],ordersReady=false;
       const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbyxV6Z07FJxxNs4s-1wcgQfvz9qRfzStxQXgPWPwgSp7Ea8Yh3eV5N4COlojrXGBz6J_A/exec';
       const DEFAULT_SECRET = '';
 
@@ -1146,7 +1147,7 @@ Sau khi chỉnh sửa, kiểm tra trạng thái đồng bộ trước khi rời 
           const st = JSON.parse(localStorage.getItem('buoi_tuanson_state_v1') || 'null');
           if (st) {
             if (st.theme === 'dark' || st.theme === 'light') state.theme = st.theme;
-            if (Array.isArray(st.orders)) orders = st.orders;
+            if ('orders' in st){delete st.orders;localStorage.setItem('buoi_tuanson_state_v1',JSON.stringify(st))}
           }
         } catch (_) {}
       }
@@ -1154,11 +1155,9 @@ Sau khi chỉnh sửa, kiểm tra trạng thái đồng bộ trước khi rời 
       function saveAll() {
         try {
           localStorage.setItem('buoi_tuanson_products_v1', JSON.stringify(products));
-          const prev = JSON.parse(localStorage.getItem('buoi_tuanson_state_v1') || '{}');
+          
           localStorage.setItem('buoi_tuanson_state_v1', JSON.stringify({
-            ...prev,
-            theme: state.theme,
-            orders
+            theme: state.theme
           }));
         } catch (_) {}
       }
@@ -1262,8 +1261,8 @@ function renderKPIs(){
  const brix=products.map(p=>Number(p.brix)).filter(v=>v>0&&Number.isFinite(v));
  byId('today').textContent=today.format(new Date());
  byId('kpiProducts').textContent=byId('navProdCount').textContent=products.length;
- byId('kpiOrders').textContent=byId('navOrderCount').textContent=orders.length;
- byId('kpiRevenue').textContent=formatVND(done.reduce((s,o)=>s+(Number(o.total)||0),0));
+ byId('kpiOrders').textContent=byId('navOrderCount').textContent=ordersReady?orders.length:'—';
+ byId('kpiRevenue').textContent=!ordersReady?'—':formatVND(done.reduce((s,o)=>s+(Number(o.total)||0),0));
  byId('kpiBrix').textContent=brix.length?(brix.reduce((a,b)=>a+b,0)/brix.length).toFixed(1)+'°':'—';
  byId('kpiLow').textContent=low.length;
  byId('focusTitle').textContent=pending.length?pending.length+' đơn chờ xác nhận':low.length?'Kiểm tra tồn kho':'Tổng quan vườn bưởi';
@@ -1275,6 +1274,10 @@ function renderKPIs(){
  const recent=(pending.length?pending:orders).slice(0,5);
  byId('recent').innerHTML=(recent.length?recent.map(o=>`<button type="button" data-lookup="${safe(o.id)}" class="miniRow"><span class="avatar">${safe(String(o.name||'K').trim().split(/\s+/).at(-1)[0]||'K')}</span><span><b>${safe(o.name||'Khách hàng')}</b><small>${safe(o.id)} · ${safe(statusOf(o))}</small></span><strong>${formatVND(o.total)}</strong></button>`).join(''):'<div class="noRows">Chưa có đơn hàng trong danh sách.</div>');
  byId('lowList').innerHTML=low.slice(0,5).map(p=>`<button class="miniRow" data-restock="${safe(p.id)}"><img src="${safe(p.image||PRESET_IMAGES[0].src)}" alt=""><span><b>${safe(p.name)}</b><small>${formatVND(p.price)}${safe(getPriceUnitLabel(p))}</small></span><em class="${countStock(p)?'':'sold'}">${countStock(p)?'Còn '+countStock(p):'Hết hàng'}</em></button>`).join('')||'<div class="noRows">'+(products.some(p=>isFinite(countStock(p)))?'Chưa có cảnh báo tồn kho.':'Chưa có số lượng tồn kho. Chọn sản phẩm để cập nhật.')+'</div>';
+ if(!ordersReady){
+   byId('recent').textContent='Nhập mã quản trị để xem đơn hàng.';
+   byId('orderSummary').textContent='Chưa mở dữ liệu đơn hàng';
+ }
 }
 function openOrders(status='',q=''){
  byId('sOrder').value=status;byId('qOrder').value=q;switchTab('orders');
@@ -1298,6 +1301,12 @@ function filteredOrders(){
  return orders.map((o,idx)=>({o,idx})).filter(({o})=>(!s||s===statusOf(o))&&(!q||simple([o.id,o.name,o.phone,o.address,lines(o)].join(' ')).includes(q)||(/^[\d+ .-]+$/.test(q)&&q.replace(/\D/g,'')&&String(o.phone).replace(/\D/g,'').includes(q.replace(/\D/g,'')))));
 }
 function renderOrders(){
+ byId('orderGate').hidden=ordersReady;
+ byId('addSampleOrderBtn').disabled=!ordersReady;
+ if(!ordersReady){
+   byId('orderCount').textContent='';byId('ordersList').replaceChildren();byId('exportCSV').disabled=true;
+   manual.classList.add('hidden');return
+ }
  const results=filteredOrders();
  byId('orderCount').textContent=results.length+' / '+orders.length+' đơn · Tổng giá trị đơn lọc được '+formatVND(results.reduce((s,{o})=>s+(Number(o.total)||0),0));
  byId('exportCSV').disabled=!results.length;
@@ -1350,10 +1359,11 @@ manual.onsubmit=async e=>{
  if(!p||!Number.isInteger(qty)||qty<1||qty>countStock(p))return showToast('Kiểm tra sản phẩm và số lượng.');
  const o={id:'#TS-'+Date.now().toString(36).toUpperCase(),name:f.name.trim(),phone:f.phone,address:f.address,slot:f.slot,payment:f.payment,total:p.price*qty,items:[p.name+' × '+qty+' '+getPriceUnitLabel(p).replace(/^\//,'')],note:f.note,status:statuses[0],createdAt:new Date().toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})};
  if(!confirm('Gửi đơn '+o.id+' cho '+o.name+' với tổng tiền '+formatVND(o.total)+' lên Google Sheets?'))return;
+ if(!await readyToWrite('Lưu đơn hàng'))return;
  editingOrder=true;estimate();byId('manualStatus').textContent='Đang lưu…';
  byId('addSampleOrderBtn').disabled=true;
- const ok=await sheetPost({action:'createOrder',order:o},'Đã tạo đơn hàng');
- editingOrder=false;byId('addSampleOrderBtn').disabled=false;estimate();
+ const ok=await sheetPost({action:'createOrder',secret:state.secret,order:o},'Đã tạo đơn hàng');
+ editingOrder=false;byId('addSampleOrderBtn').disabled=!ordersReady;estimate();
  if(!ok){byId('manualStatus').textContent='Chưa xác nhận đơn '+o.id+'. Hãy tải lại danh sách và kiểm tra trước khi gửi lại.';return}
  orders.unshift(o);saveAll();manual.reset();byId('manualStatus').textContent='';byId('addSampleOrderBtn').click();renderKPIs();openOrders();
 };
@@ -1857,7 +1867,7 @@ function productMessage(message='',kind='info'){
   byId('saveNotice').textContent=message;
 }
 function paintWrite(){
-  const label=!state.secret?'Chỉ đọc · Chưa nhập mã':writeVerified?'Đã ghi thành công trong phiên này':'Đã nhập mã · Chưa xác minh';
+  const label=!state.secret?'Chỉ đọc · Chưa nhập mã':writeVerified?'Đã xác minh mã quản trị':'Đã nhập mã · Chưa xác minh';
   for(const id of ['writeMode','editPanelState']){
     byId(id).textContent=label;
     byId(id).classList.toggle('on',!!state.secret&&writeVerified);
@@ -1866,6 +1876,11 @@ function paintWrite(){
   byId('forgetAccess').hidden=!state.secret;
 }
 function keepCode(key,checked=false){
+  if(state.secret!==key){
+    hideOrders();
+    if(state.secret)setPhotoList(feedbackPhotos.filter(i=>String(i.id)!=='fb-mxyf4sx3'));
+    syncNote(key?'Đã nhập mã. Bấm Lưu & kiểm tra mã để xác minh.':'Đã bỏ mã quản trị.');
+  }
   state.secret=key;
   byId('cfgSecret').value=key;
   writeVerified=!!key&&checked;
@@ -1910,7 +1925,7 @@ byId('accessForm').onsubmit=e=>{
 byId('productAccess').onclick=async()=>{
   if(!busyWriting()&&await askCode('Mã quản trị Google Sheets','Dùng trong phiên này'))productMessage('Bấm Lưu để gửi sản phẩm và kiểm tra mã.');
 };
-byId('forgetAccess').onclick=()=>{if(!busyWriting()){keepCode('');productMessage('Đã bỏ mã khỏi phiên này.')}};
+byId('forgetAccess').onclick=()=>{if(!busyWriting()){keepCode('');productMessage('Đã bỏ mã khỏi phiên này.');syncFromSheet()}};
 async function readyToWrite(action){
   if(busyWriting())return false;
   if(!state.apiUrl){showToast('Thiếu URL Apps Script. Kiểm tra mục Đồng bộ dữ liệu.');return false}
@@ -1946,6 +1961,10 @@ async function sheetPost(payload,okMsg){
     if(!valid())return false;
     if(!res.ok||result?.ok!==true){
       const msg=simple(result?.error||result?.message||'');
+      if(result?.api==='vuon-4'&&['setup','large','missing','duplicate','busy','invalid','failed'].includes(result.code)){
+        if(result.code==='setup')keepCode('');
+        return reportSave(result.error,product);
+      }
       if(guarded&&([401,403].includes(res.status)||/secret|unauth|forbidden|denied|password|quyen|quan tri|sai ma|mat khau|token|xac thuc/.test(msg))){
         keepCode('');
         return reportSave('Apps Script từ chối quyền ghi. Kiểm tra ADMIN_SECRET và bấm lưu lại.',product);
@@ -1957,7 +1976,7 @@ async function sheetPost(payload,okMsg){
     }
     if(product||payload.action==='deleteProduct'){
       if(product)productMessage('Đang đọc lại sản phẩm từ Google Sheets…');
-      const read=await fetch(url+'?action=all',{cache:'no-store',signal:AbortSignal.timeout(20000)});
+      const read=await fetch(url+'?action=getProducts',{cache:'no-store',signal:AbortSignal.timeout(20000)});
       const check=await read.json();
       if(!valid())return false;
       if(!read.ok||check?.ok!==true||!Array.isArray(check.products))throw Error('unverified');
@@ -1966,8 +1985,8 @@ async function sheetPost(payload,okMsg){
       const record=matches[0];
       if(product){
         if(matches.length!==1||String(record.name).trim()!==product.name||Number(record.price)!==Number(product.price)||
-          (product.stock!==null&&(record.stock==null||record.stock===''||Number(record.stock)!==product.stock))||
-          (product.stock===null&&record.stock!=null&&record.stock!=='')){
+          (product.stock!=null&&(record.stock==null||record.stock===''||Number(record.stock)!==product.stock))||
+          (product.stock==null&&record.stock!=null&&record.stock!=='')){
           return reportSave('Dữ liệu đọc lại chưa khớp với sản phẩm vừa gửi. Hãy kiểm tra tab Products trong Sheets trước khi thử lại.',true);
         }
       }else if(matches.length)return reportSave('Sản phẩm vẫn còn trên Google Sheets. Kiểm tra hàm deleteProduct.',false);
@@ -1995,41 +2014,70 @@ async function sheetPost(payload,okMsg){
       }
 
       
-      async function syncFromSheet(showNotice = false) {
-        if(!state.apiUrl||loadingSheet||editingOrder||photosBusy||productBusy||accessPending)return;
-        loadingSheet=true;byId('fresh').disabled=true;photoUI();drawPricePoster();
-        setSheetStatus(false, 'Đang tải từ Google Sheets...');
-        try {
-          const res = await fetch(state.apiUrl + '?action=all', { method:'GET',cache:'no-store',signal:AbortSignal.timeout(20000) });
-          const data = await res.json();
-          if (res.ok && data && data.ok) {
-            if (Array.isArray(data.products)) {
-              products = data.products.map(p => ({
-                ...p,
-                image: p.image && String(p.image).trim() ? p.image : PRESET_IMAGES[0].src,
-                profile: p.profile || { sweet: 90, juicy: 90, aroma: 88, crisp: 90 }
-              }));
-            }
-            if (Array.isArray(data.orders)) {
-              orders = data.orders;
-            }
-            if (Array.isArray(data.feedback)) {setPhotoList(data.feedback);photoMessage('')}
-            saveAll();
-            syncCategorySelects();
-            renderKPIs();
-            if (state.activeTab === 'inventory') renderInventory();
-            if (state.activeTab === 'orders') renderOrders();
-            setSheetStatus(true, 'Đã tải từ Sheets');paintWrite();
-            if (showNotice) showToast(state.secret?'Đã tải dữ liệu từ Google Sheets.':'Đã tải dữ liệu. Cần mã quản trị để ghi.');
-          } else {
-            setSheetStatus(false, 'Sheet phản hồi lỗi');
-          }
-        } catch (_) {
-          setSheetStatus(false, 'Chế độ cục bộ (chưa nối Sheet)');
-        }finally{loadingSheet=false;byId('fresh').disabled=false;photoUI();drawPricePoster();if(!manual.classList.contains('hidden'))fillChoices()}
-      }
+      function syncNote(text,bad=false){
+  const el=byId('verifyNote');el.textContent=text;
+  el.style.color=bad?'var(--danger)':'var(--text-secondary)';
+}
+function hideOrders(){
+  orders=[];ordersReady=false;
+  renderKPIs();renderOrders();
+}
+function syncError(reason){
+  if(reason==='setup')return 'Chưa thiết lập. Chạy caiDatVuon trong dự án Apps Script gắn với đúng bảng tính.';
+  if(reason==='unauthorized')return 'Mã không đúng. Lấy ADMIN_SECRET trong Cài đặt dự án của Apps Script.';
+  if(reason==='legacy')return 'API cũ hoặc sai URL. Cập nhật bản triển khai Apps Script lên phiên bản mới rồi kiểm tra lại đường dẫn /exec.';
+  return 'Không xác minh được. Kiểm tra URL /exec, quyền của Web App và kết nối mạng.';
+}
+async function syncFromSheet(showNotice=false){
+  if(!state.apiUrl||loadingSheet||editingOrder||photosBusy||productBusy||accessPending)return;
+  const url=state.apiUrl, key=state.secret, session=photoSession;
+  const current=()=>session===photoSession&&url===state.apiUrl&&key===state.secret;
+  loadingSheet=true;
+  byId('fresh').disabled=true;byId('saveApiCfgBtn').disabled=true;
+  photoUI();drawPricePoster();
+  const pending=key?'Đang kiểm tra mã…':'Đang tải từ Google Sheets…';
+  setSheetStatus(false,pending);syncNote(pending);
+  try{
+    const opts={cache:'no-store',signal:AbortSignal.timeout(20000),credentials:'omit'};
+    if(key)Object.assign(opts,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'adminSync',secret:key})});
+    const res=await fetch(key?url:url+'?action=all',opts);
+    const data=await res.json();
+    if(!current())return;
+    if(data?.api!=='vuon-4'&&key)throw Error('legacy');
+    if(!res.ok||!data?.ok||!Array.isArray(data.products)||!Array.isArray(data.feedback))throw Error(data?.code||'failed');
+    if(key&&(data.admin!==true||!Array.isArray(data.orders)))throw Error('failed');
+    products=data.products.map(p=>({...p,image:String(p.image||'').trim()||PRESET_IMAGES[0].src,profile:p.profile||{sweet:90,juicy:90,aroma:88,crisp:90}}));
+    orders=key?data.orders:[];ordersReady=!!key;
+    setPhotoList(data.feedback);photoMessage('');
+    if(key)keepCode(key,true);
+    saveAll();syncCategorySelects();renderKPIs();renderOrders();
+    if(state.activeTab==='inventory')renderInventory();
+    const old=data.api!=='vuon-4';
+    const message=old?syncError('legacy'):key?'Mã hợp lệ. Đã tải dữ liệu quản trị. Bạn có thể thêm, sửa và xóa.':'Đã tải sản phẩm. Nhập ADMIN_SECRET và bấm Lưu & kiểm tra mã để mở dữ liệu quản trị.';
+    setSheetStatus(!old,old?'Cần cập nhật API':key?'Đã xác minh mã':'Đã tải từ Sheets');
+    syncNote(message,old);paintWrite();
+    if(showNotice||old)showToast(message);
+    return true;
+  }catch(err){
+    if(!current())return;
+    if(key)keepCode('');
+    const message=syncError(err.message);
+    setSheetStatus(false,key?'Chưa xác minh được mã':'Chưa tải được dữ liệu');
+    syncNote(message,true);if(showNotice||key)showToast(message);
+    return false;
+  }finally{
+    loadingSheet=false;byId('fresh').disabled=false;byId('saveApiCfgBtn').disabled=false;
+    photoUI();drawPricePoster();if(!manual.classList.contains('hidden'))fillChoices();
+    if(session!==photoSession&&!byId('adminAppShell').classList.contains('hidden'))syncFromSheet();
+  }
+}
+byId('loadPrivate').onclick=async()=>{
+  if(busyWriting())return;
+  if(!state.secret&&!await askCode('Xem đơn hàng','Kiểm tra mã'))return;
+  await syncFromSheet(true);
+};
 
-      document.getElementById('sidebarRefreshBtn').addEventListener('click', () => syncFromSheet(true));
+document.getElementById('sidebarRefreshBtn').addEventListener('click', () => syncFromSheet(true));
 
       document.getElementById('syncNowBtn').addEventListener('click', () => syncFromSheet(true));
 
@@ -2045,7 +2093,7 @@ async function sheetPost(payload,okMsg){
         try {
           localStorage.setItem('buoi_tuanson_api_cfg', JSON.stringify({apiUrl:state.apiUrl}));
         } catch (_) {}
-        showToast('Đã lưu cấu hình Google Sheets API');
+        
         syncFromSheet(true);
       });
 
@@ -2071,23 +2119,11 @@ async function sheetPost(payload,okMsg){
       applyTheme();
       if (window.lucide) window.lucide.createIcons();
       /* ==================== CUSTOMER FEEDBACK PHOTOS (#5) ==================== */
-      const FEEDBACK_KEY = 'buoi_tuanson_feedback_v1';
-      let feedbackPhotos = [];
-      try {
-        const rawFb = localStorage.getItem(FEEDBACK_KEY);
-        if (rawFb) feedbackPhotos = JSON.parse(rawFb);
-        if (!Array.isArray(feedbackPhotos)) feedbackPhotos = [];
-      } catch (_) {
-        feedbackPhotos = [];
-      }
-
+      let feedbackPhotos=[];
       function saveFeedbackPhotos() {
-        try {
-          localStorage.setItem(FEEDBACK_KEY, JSON.stringify(feedbackPhotos));
-        } catch (err) {
-          showToast('Bộ nhớ trình duyệt gần đầy, hãy xóa bớt ảnh cũ nhé.');
-        }
-        const badge = document.getElementById('navFeedbackCount');
+        // Chỉ giữ ảnh quản trị trong bộ nhớ của phiên.
+        
+const badge = document.getElementById('navFeedbackCount');
         if (badge) badge.textContent = String(feedbackPhotos.length);
       }
 
@@ -2154,7 +2190,7 @@ function photoMessage(msg,bad=false){
 function photoUI(){
   byId('fbMode').textContent=loadingSheet?'Đang tải ảnh từ Google Sheets…':
     photosBusy?'Đang xử lý ảnh…':state.secret?'Đã nhập mã quản trị cho phiên này.':
-    'Đang xem ảnh. Bạn có thể nhập mã quản trị ngay khi đăng hoặc xóa ảnh.';
+    'Đang xem ảnh công khai. Mở Cài đặt để kiểm tra mã và xem cả ảnh đã ẩn.';
   byId('clearFeedbackBtn').disabled=!feedbackPhotos.length||loadingSheet||photosBusy;
   document.querySelectorAll('[data-del-fb],#feedbackUploadForm button').forEach(el=>el.disabled=loadingSheet||photosBusy);
 }
@@ -2204,7 +2240,7 @@ byId('fbChangeKey').onclick=()=>{codePrompt(true);byId('fbCode').focus()};
 byId('fbSettings').onclick=()=>{switchTab('sync');byId('cfgSecret').focus()};
 byId('fbX').onclick=byId('fbCancel').onclick=()=>{if(!photosBusy)fbDialog.close()};
 fbDialog.oncancel=e=>{if(photosBusy)e.preventDefault()};
-fbDialog.onclose=()=>{byId('fbConfirm').reset();photoTask=null};
+fbDialog.onclose=()=>{byId('fbSelection').replaceChildren();byId('fbConfirm').reset();photoTask=null};
 byId('feedbackAdminGrid').onclick=e=>{
   const button=e.target.closest('[data-del-fb]');
   if(button)askPhoto('delete',feedbackPhotos.filter(i=>photoKey(i)===button.dataset.delFb.trim()));
@@ -2216,7 +2252,7 @@ fbForm.onsubmit=e=>{
   if(file)askPhoto('upload',[],file);
 };
 async function requestPhotos(url,post){
-  const opts={signal:AbortSignal.timeout(20000),cache:'no-store'};
+  const opts={signal:AbortSignal.timeout(20000),cache:'no-store',credentials:'omit'};
   if(post)Object.assign(opts,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(post)});
   const response=await fetch(post?url:url+'?action=all',opts);
   const result=await response.json();
@@ -2225,7 +2261,7 @@ async function requestPhotos(url,post){
     err.reason=String(result?.error||result?.message||'');
     err.rejected=true;throw err;
   }
-  if(!post && !Array.isArray(result.feedback))throw new Error('No photo list');
+  if((!post||post.action==='adminFeedback') && !Array.isArray(result.feedback))throw new Error('No photo list');
   return result.feedback;
 }
 byId('fbConfirm').onsubmit=async event=>{
@@ -2248,14 +2284,14 @@ byId('fbConfirm').onsubmit=async event=>{
       await requestPhotos(task.url,{action:'saveFeedback',secret,item:added});acked++;
     }else{
       // Never delete blind from an offline copy or expand a selection during a bulk operation.
-      const current=await requestPhotos(task.url);
+      const current=await requestPhotos(task.url,{action:'adminFeedback',secret});
       if(!alive())return;
       const same=targets.every(t=>{
         const found=current.filter(i=>photoKey(i)===photoKey(t));
         return found.length===1&&found[0].image===t.image;
       });
       if(!same || (task.mode==='all' && current.length!==targets.length)){
-        setPhotoList(current);fbDialog.close();
+        keepCode(secret,true);setPhotoList(current);fbDialog.close();
         return photoMessage('Danh sách đã thay đổi. Chưa gửi lệnh xóa. Hãy chọn lại ảnh.',true);
       }
       for(const t of targets){
@@ -2268,24 +2304,23 @@ byId('fbConfirm').onsubmit=async event=>{
   finally{
     if(alive()&&sent){
       err.textContent='Đang kiểm tra lại Google Sheets…';
-      try{latest=await requestPhotos(task.url)}catch(_){}
+      try{latest=await requestPhotos(task.url,{action:'adminFeedback',secret})}catch(_){}
     }
     busyPhoto(false);
   }
   if(!alive()||(!sent&&!issue))return;
-  if(latest)setPhotoList(latest);
   const missing=latest?targets.filter(t=>!latest.some(i=>photoKey(i)===photoKey(t))).length:0;
   const verified=latest&&(upload?latest.some(i=>photoKey(i)===added.id):missing===targets.length);
   const badKey=issue?.rejected&&/secret|unauth|forbidden|denied|password|quyen|quan tri|khong hop le|sai ma|mat khau|token|xac thuc/i.test(simple(issue.reason));
-  if(badKey||issue?.rejected&&!acked)keepCode('');
-  if(acked&&!badKey)keepCode(secret,!!verified&&!issue);
+  if(badKey)keepCode('');
+  if(!badKey&&latest){keepCode(secret,true);setPhotoList(latest)}
   if(verified&&!issue){
     fbDialog.close();if(upload)fbForm.reset();
     const message=upload?'Đã đăng ảnh lên Google Sheets.':'Đã xóa '+missing+' ảnh và kiểm tra lại trên Google Sheets.';
     setSheetStatus(true,'Đã cập nhật ảnh');photoMessage(message);showToast(message);return;
   }
   setSheetStatus(false,'Kiểm tra lại ảnh khách khen');
-  if(sent&&!latest){
+  if(sent&&!latest&&!issue?.rejected){
     fbDialog.close();return photoMessage('Chưa đọc lại được Google Sheets. Tải lại dữ liệu và kiểm tra ảnh trước khi thử lại.',true);
   }
   if(missing || verified){
@@ -2593,7 +2628,7 @@ byId('downloadPosterBtn').onclick=()=>{
       document.addEventListener('garden-open',()=>{
         paintWrite();loadAll();syncCategorySelects();applyTheme();renderKPIs();renderPresets();renderLivePreview();renderFeedbackAdmin();switchTab('home');syncFromSheet(false)
       });
-      document.addEventListener('garden-close',()=>{photoSession++;answerCode();keepCode('');resetForm();
+      document.addEventListener('garden-close',()=>{photoSession++;answerCode();keepCode('');hideOrders();manual.reset();resetForm();setPhotoList([]);byId('fbSelection').replaceChildren();
         if(fbDialog.open)fbDialog.close();byId('fbCode').value='';
         if(byId('psFull').open)byId('psFull').close();photoMessage('');});
     })();
