@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="vi" data-theme="light">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob: https:; font-src data:; style-src 'unsafe-inline'; script-src 'sha256-Jf5uBXJ+N8ZnKmAUHTCsL5yR8DzxMF1x5WSfaeI50ic=' 'sha256-bnJiwmhCr0/rWnjGlTdzKRiGboKkfVsjbfJf/XogO60='; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="garden-api" content="https://script.google.com/macros/s/AKfycbyxV6Z07FJxxNs4s-1wcgQfvz9qRfzStxQXgPWPwgSp7Ea8Yh3eV5N4COlojrXGBz6J_A/exec">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Trang quản trị (Admin) Bưởi Tuấn Sơn — Thêm, chỉnh sửa, quản lý kho bưởi đặc sản và đơn hàng." />
   <meta name="theme-color" content="#1B4332" />
-  <title>Admin — Quản Trị Vườn Bưởi Tuấn Sơn</title>
+  <title>Admin 5.0 — Quản Trị Vườn Bưởi Tuấn Sơn</title>
 
 <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-2\.5{bottom:.625rem}.left-3{left:.75rem}.right-2\.5{right:.625rem}.right-3{right:.75rem}.top-1\/2{top:50%}.top-3{top:.75rem}.z-\[200\]{z-index:200}.col-span-full{grid-column:1/-1}.m-0{margin:0}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.\!grid{display:grid!important}.grid{display:grid}.hidden{display:none}.aspect-\[4\/3\]{aspect-ratio:4/3}.h-12{height:3rem}.h-16{height:4rem}.h-2{height:.5rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-40{height:10rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.h-auto{height:auto}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-16{width:4rem}.w-2{width:.5rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-40{width:10rem}.w-48{width:12rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-\[1280px\]{max-width:1280px}.max-w-\[420px\]{max-width:420px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%}.-translate-y-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.overflow-hidden,.truncate{overflow:hidden}.truncate{text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-0{border-width:0}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.bg-transparent{background-color:transparent}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0{padding:0}.p-2\.5{padding:.625rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-3{padding-bottom:.75rem}.pb-3\.5{padding-bottom:.875rem}.pb-4{padding-bottom:1rem}.pr-12{padding-right:3rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.line-through{text-decoration-line:line-through}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-80{opacity:.8}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.outline{outline-style:solid}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:text-base{font-size:1rem;line-height:1.5rem}}@media (min-width:768px){.md\:col-span-2{grid-column:span 2/span 2}.md\:col-span-5{grid-column:span 5/span 5}.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:p-8{padding:2rem}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:block{display:block}.lg\:w-64{width:16rem}.lg\:grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:border-b-0{border-bottom-width:0}.lg\:border-r{border-right-width:1px}.lg\:p-5{padding:1.25rem}}@media (min-width:1280px){.xl\:col-span-5{grid-column:span 5/span 5}.xl\:col-span-7{grid-column:span 7/span 7}.xl\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}}@font-face {
   font-family: 'Be Vietnam Pro';
@@ -472,15 +475,8 @@ dialog::backdrop{background:rgba(8,23,17,.7);backdrop-filter:blur(4px)}
 #feedbackAdminGrid [data-del-fb]{padding:8px}
 }
 </style>
-<style>#accessBox{border:none;padding:0;margin:auto;width:min(94vw,455px);max-height:92dvh;color:var(--text-primary);border-radius:18px;background:var(--bg-surface)}
-#accessForm{padding:24px}
-#accessTitle{font:700 22px Lora,serif;letter-spacing:-.03em}
-#accessForm p,#accessForm small{display:block;color:var(--text-secondary);margin:12px 0;font-size:13px;line-height:1.6}
-#accessForm label{display:block;margin:18px 0 7px;font-size:13px;font-weight:600}
-#accessForm summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:600}
-#accessForm .actions,.keyPanel,.readWrite{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
-#accessForm .actions{justify-content:flex-end;margin-top:20px}
-#accessForm button{padding:10px 16px;border-radius:12px}
+<style>#loginErrorMsg{line-height:1.55}#adminLoginOverlay{overflow-y:auto}#adminLoginOverlay>.clay-card{margin:auto}
+.keyPanel,.readWrite{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
 .keyPanel{background:var(--bg-elevated);padding:12px 15px;font-size:13px;line-height:1.5;border-radius:12px}
 .keyPanel button{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .readWrite{justify-content:start;gap:6px 14px}
@@ -502,14 +498,14 @@ dialog::backdrop{background:rgba(8,23,17,.7);backdrop-filter:blur(4px)}
           <i data-lucide="shield-check" class="w-6 h-6"></i>
         </div>
         <div>
-<h1 class="font-display font-bold">Đăng nhập</h1><p class="text-sm" style="color:var(--text-muted)">Trang quản trị Bưởi Tuấn Sơn</p>
+<h1 class="font-display font-bold">Đăng nhập</h1><p class="text-sm" style="color:var(--text-muted)">Trang quản trị Bưởi Tuấn Sơn · Bản 5.0</p>
         </div>
       </div>
 
       <form id="adminLoginForm" class="space-y-4">
         <div>
           <label for="loginUser" class="block text-xs font-semibold mb-1.5">Tài khoản</label>
-          <input id="loginUser" type="text" required autocomplete="username" placeholder="admin" class="field-input" />
+          <input id="loginUser" value="admin" type="text" required autocomplete="username" placeholder="admin" class="field-input" />
         </div>
         <div>
           <label for="loginPass" class="block text-xs font-semibold mb-1.5">Mật khẩu</label>
@@ -519,15 +515,15 @@ dialog::backdrop{background:rgba(8,23,17,.7);backdrop-filter:blur(4px)}
           </div>
         </div>
         <label class="flex items-center gap-2 text-xs cursor-pointer select-none" style="color: var(--text-secondary);">
-          <input id="loginRemember" type="checkbox" class="rounded" />
-          <span>Ghi nhớ trên thiết bị riêng</span>
+          <input id="loginRemember" checked type="checkbox" class="rounded" />
+          <span>Giữ đăng nhập trong tab này</span>
         </label>
-        <div id="loginErrorMsg" class="hidden text-xs font-semibold rounded-xl px-3 py-2" style="background: rgba(220, 38, 38, 0.08); color: #DC2626;"></div>
+        <div id="loginErrorMsg" role="alert" class="hidden text-xs font-semibold rounded-xl px-3 py-2" style="background: rgba(220, 38, 38, 0.08); color: #DC2626;"></div>
         <button type="submit" class="btn-3d btn-3d-primary w-full py-3 text-sm font-semibold">Đăng nhập Admin</button>
       </form>
 
       <p class="text-[11px] text-center leading-relaxed" style="color: var(--text-muted);">
-Chỉ ghi nhớ đăng nhập trên thiết bị riêng của bạn.
+Đăng nhập một lần để quản lý sản phẩm và ảnh. Phiên kéo dài tối đa 6 giờ.
       </p>
 </div></div>
   </div>
@@ -548,7 +544,7 @@ Chỉ ghi nhớ đăng nhập trên thiết bị riêng của bạn.
             </span>
             <div class="leading-tight">
               <div class="font-display font-bold text-base">Bưởi Tuấn Sơn</div>
-              <div class="text-[10px] uppercase tracking-widest font-bold" style="color: var(--accent-warm);">Quản trị vườn</div>
+              <div class="text-[10px] uppercase tracking-widest font-bold" style="color: var(--accent-warm);">Quản trị vườn · 5.0</div>
             </div>
           </div>
           <button aria-label="Đổi sáng tối" id="themeToggleBtn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center border cursor-pointer" style="background: var(--bg-page); border-color: var(--border-strong); color: var(--text-primary);" aria-label="Chuyển sáng tối" title="Chuyển sáng / tối">
@@ -608,7 +604,7 @@ Sau khi chỉnh sửa, kiểm tra trạng thái đồng bộ trước khi rời 
 <div class="adminBar"><div><small id="today"></small><h1 id="pageTitle">Tổng quan</h1></div>
 <div class="headTools"><button id="fresh" title="Tải lại từ Google Sheets" aria-label="Tải lại từ Google Sheets"><i data-lucide="refresh-cw"></i></button>
 <a aria-label="Xem cửa hàng" href="https://bitunsncsnvnnhtuynchn.vercel.app/" target="_blank" rel="noopener"><i data-lucide="store"></i><span>Xem cửa hàng</span></a></div></div>
-<div class="connection"><div class="readWrite"><span id="quickStatus" role="status">Chưa tải dữ liệu</span><span id="writeMode" role="status"></span></div><button type="button" id="configure">Cài đặt kết nối</button></div>
+<div class="connection"><div class="readWrite"><span id="quickStatus" role="status">Chưa tải dữ liệu</span><span id="writeMode" role="status"></span></div><button type="button" id="configure">Đồng bộ dữ liệu</button></div>
 <section id="panel-home">
  <div class="dashHero">
   <small>NHÀ VƯỜN TUẤN SƠN</small>
@@ -758,7 +754,6 @@ Sau khi chỉnh sửa, kiểm tra trạng thái đồng bộ trước khi rời 
               </div>
             </div>
 
-            <div class="keyPanel"><span id="editPanelState"></span><button type="button" id="productAccess">Nhập mã quản trị</button><button type="button" id="forgetAccess" hidden>Bỏ mã</button></div>
             <p role="status" id="saveNotice"></p>
             <div class="flex flex-wrap gap-3 pt-1">
               <button type="submit" id="submitBtn" class="btn-3d btn-3d-primary flex-1 py-3.5 text-sm">
@@ -824,7 +819,7 @@ Sau khi chỉnh sửa, kiểm tra trạng thái đồng bộ trước khi rời 
           </div>
           <button type="button" id="addSampleOrderBtn" class="btn-ghost px-4 py-2 text-xs">+ Tạo đơn hàng</button>
         </div>
-<div class="keyPanel" id="orderGate"><span>Đơn hàng cần mã quản trị để xem.</span><button type="button" id="loadPrivate">Mở danh sách đơn</button></div>
+<div class="keyPanel" id="orderGate"><span>Đang tải đơn hàng.</span><button type="button" id="loadPrivate">Mở danh sách đơn</button></div>
 <form id="manual" class="manualGrid hidden">
  <label>Tên khách hàng<input class="field-input" required name="name" maxlength="100"></label>
  <label>Số điện thoại<input class="field-input" type="tel" name="phone" required maxlength="20"></label>
@@ -850,22 +845,11 @@ Sau khi chỉnh sửa, kiểm tra trạng thái đồng bộ trước khi rời 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 class="font-display font-bold text-2xl">Kết nối Google Sheets</h2>
-              <p class="text-xs">Nhập ADMIN_SECRET và chọn Lưu &amp; kiểm tra mã để xác minh kết nối mà không thay đổi sản phẩm.</p>
+              <p class="text-xs" id="syncInfo">Sản phẩm và ảnh được đồng bộ bằng phiên đăng nhập hiện tại.</p>
             </div>
             <button type="button" id="syncNowBtn" class="btn-3d btn-3d-primary px-4 py-2 text-xs shrink-0">↻ Tải lại dữ liệu</button>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-            <div class="md:col-span-2">
-              <label for="cfgApiUrl" class="block text-xs font-semibold mb-1">URL Google Apps Script (/exec)</label>
-              <input id="cfgApiUrl" type="url" value="https://script.google.com/macros/s/AKfycbyxV6Z07FJxxNs4s-1wcgQfvz9qRfzStxQXgPWPwgSp7Ea8Yh3eV5N4COlojrXGBz6J_A/exec" class="field-input font-mono-num text-xs" />
-            </div>
-            <div>
-              <label for="cfgSecret" class="block text-xs font-semibold mb-1">Mã quản trị (ADMIN_SECRET)</label>
-<input id="cfgSecret" type="password" autocomplete="off" placeholder="Nhập mã quản trị" class="field-input" /><small>Mã ghi dữ liệu của Apps Script có thể khác mật khẩu đăng nhập. Nhập lại sau khi tải lại trang.</small>
-            </div>
-          </div>
           <p id="verifyNote" role="status" class="keyPanel"></p><div class="flex flex-wrap gap-2.5 pt-1">
-            <button type="button" id="saveApiCfgBtn" class="btn-3d btn-3d-primary px-4 py-2 text-xs">Lưu &amp; kiểm tra mã</button>
             <button type="button" id="seedSheetBtn" class="btn-ghost px-4 py-2 text-xs" style="color: var(--accent);">+ Đẩy 6 SP mẫu lên Google Sheets</button>
           </div>
         </div>
@@ -916,7 +900,7 @@ Sau khi chỉnh sửa, kiểm tra trạng thái đồng bộ trước khi rời 
             </div>
           </div>
 
-          <div class="fbNotice"><i data-lucide="shield-check"></i><span id="fbMode"></span><button type="button" id="fbSettings">Cài đặt</button></div>
+          <div class="fbNotice"><i data-lucide="shield-check"></i><span id="fbMode"></span><button type="button" id="fbSettings">Đồng bộ</button></div>
 <div id="fbReport" aria-live="polite" hidden></div>
 <dialog id="fbDialog" aria-labelledby="fbDialogTitle" aria-describedby="fbPrompt">
   <form id="fbConfirm">
@@ -924,12 +908,6 @@ Sau khi chỉnh sửa, kiểm tra trạng thái đồng bộ trước khi rời 
     <div id="fbSelection"></div>
     <p id="fbPrompt"></p>
     <label id="bulkGuard" hidden><input type="checkbox" id="fbAgree"> Tôi đã kiểm tra và muốn xóa các ảnh này.</label>
-    <div id="fbCodeBox">
-      <label for="fbCode">Mã quản trị Google Sheets</label>
-      <input id="fbCode" type="password" class="field-input" autocomplete="off" placeholder="Nhập ADMIN_SECRET" spellcheck="false">
-      <small>Nhập mã ADMIN_SECRET của Apps Script. Mã này có thể khác mật khẩu đăng nhập. Mã chỉ giữ trong bộ nhớ đến khi tải lại trang hoặc đăng xuất.</small>
-    </div>
-    <button type="button" id="fbChangeKey">Nhập mã quản trị khác</button>
     <p id="fbError" role="alert"></p>
     <div class="fbButtons"><button type="button" id="fbCancel" class="btn-ghost">Hủy</button><button id="fbDo" type="submit">Xóa ảnh</button></div>
   </form>
@@ -986,18 +964,7 @@ Sau khi chỉnh sửa, kiểm tra trạng thái đồng bộ trước khi rời 
     </main>
   </div>
 
-  <dialog id="accessBox" aria-labelledby="accessTitle" aria-describedby="accessHelp">
-  <form id="accessForm" autocomplete="off">
-    <h2 id="accessTitle">Nhập mã quản trị</h2>
-    <p id="accessHelp">Google Sheets yêu cầu mã của Apps Script để ghi dữ liệu. Mã này có thể khác mật khẩu đăng nhập trang admin.</p>
-    <label for="accessKey">Mã quản trị (ADMIN_SECRET)</label>
-    <input id="accessKey" type="password" class="field-input" autocomplete="off" spellcheck="false" required placeholder="Nhập mã của Apps Script">
-    <small>Mã chỉ dùng trong tab này đến khi tải lại hoặc đăng xuất.</small>
-    <details><summary>Tìm mã ở đâu?</summary><p>Mở Google Sheets → Tiện ích → Apps Script. Chạy caiDatVuon một lần, vào Cài đặt dự án → Thuộc tính của tập lệnh và sao chép giá trị ADMIN_SECRET. Nếu vừa thay Code.gs, cập nhật bản triển khai cũ lên phiên bản mới.</p></details>
-<div class="actions"><button type="button" id="accessCancel" class="btn-ghost">Hủy</button><button type="submit" id="accessGo" class="btn-3d btn-3d-primary">Tiếp tục</button></div>
-  </form>
-</dialog>
-<div id="toastStack" class="toast-stack" aria-live="polite"></div>
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
   <script>
     (function () {
@@ -1125,8 +1092,8 @@ Sau khi chỉnh sửa, kiểm tra trạng thái đồng bộ trước khi rời 
 
       let products = DEFAULT_PRODUCTS.map(p => ({ ...p, profile: { ...p.profile } }));
       let orders = [],ordersReady=false;
-      const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbyxV6Z07FJxxNs4s-1wcgQfvz9qRfzStxQXgPWPwgSp7Ea8Yh3eV5N4COlojrXGBz6J_A/exec';
-      const DEFAULT_SECRET = '';
+      const DEFAULT_API_URL = document.querySelector('meta[name="garden-api"]').content;
+
 
       let state = {
         theme: 'light',
@@ -1137,7 +1104,7 @@ Sau khi chỉnh sửa, kiểm tra trạng thái đồng bộ trước khi rời 
         pendingDeleteId: null,
         confirmReset: false,
         apiUrl: DEFAULT_API_URL,
-        secret: DEFAULT_SECRET
+        token: ''
       };
 
       function loadAll() {
@@ -1275,7 +1242,7 @@ function renderKPIs(){
  byId('recent').innerHTML=(recent.length?recent.map(o=>`<button type="button" data-lookup="${safe(o.id)}" class="miniRow"><span class="avatar">${safe(String(o.name||'K').trim().split(/\s+/).at(-1)[0]||'K')}</span><span><b>${safe(o.name||'Khách hàng')}</b><small>${safe(o.id)} · ${safe(statusOf(o))}</small></span><strong>${formatVND(o.total)}</strong></button>`).join(''):'<div class="noRows">Chưa có đơn hàng trong danh sách.</div>');
  byId('lowList').innerHTML=low.slice(0,5).map(p=>`<button class="miniRow" data-restock="${safe(p.id)}"><img src="${safe(p.image||PRESET_IMAGES[0].src)}" alt=""><span><b>${safe(p.name)}</b><small>${formatVND(p.price)}${safe(getPriceUnitLabel(p))}</small></span><em class="${countStock(p)?'':'sold'}">${countStock(p)?'Còn '+countStock(p):'Hết hàng'}</em></button>`).join('')||'<div class="noRows">'+(products.some(p=>isFinite(countStock(p)))?'Chưa có cảnh báo tồn kho.':'Chưa có số lượng tồn kho. Chọn sản phẩm để cập nhật.')+'</div>';
  if(!ordersReady){
-   byId('recent').textContent='Nhập mã quản trị để xem đơn hàng.';
+   byId('recent').textContent='Đang tải đơn hàng.';
    byId('orderSummary').textContent='Chưa mở dữ liệu đơn hàng';
  }
 }
@@ -1362,7 +1329,7 @@ manual.onsubmit=async e=>{
  if(!await readyToWrite('Lưu đơn hàng'))return;
  editingOrder=true;estimate();byId('manualStatus').textContent='Đang lưu…';
  byId('addSampleOrderBtn').disabled=true;
- const ok=await sheetPost({action:'createOrder',secret:state.secret,order:o},'Đã tạo đơn hàng');
+ const ok=await sheetPost({action:'createOrder',token:state.token,order:o},'Đã tạo đơn hàng');
  editingOrder=false;byId('addSampleOrderBtn').disabled=!ordersReady;estimate();
  if(!ok){byId('manualStatus').textContent='Chưa xác nhận đơn '+o.id+'. Hãy tải lại danh sách và kiểm tra trước khi gửi lại.';return}
  orders.unshift(o);saveAll();manual.reset();byId('manualStatus').textContent='';byId('addSampleOrderBtn').click();renderKPIs();openOrders();
@@ -1373,7 +1340,7 @@ byId('ordersList').onchange=async e=>{
  if(!o||editingOrder||loadingSheet){renderOrders();return}
  if(!await readyToWrite('Lưu trạng thái')){renderOrders();return}
  editingOrder=true;sel.disabled=true;
- const ok=await sheetPost({action:'updateOrderStatus',secret:state.secret,id:o.id,status:next},'Đã cập nhật trạng thái đơn hàng');
+ const ok=await sheetPost({action:'updateOrderStatus',token:state.token,id:o.id,status:next},'Đã cập nhật trạng thái đơn hàng');
  if(ok){o.status=next;saveAll();renderKPIs()}
  editingOrder=false;renderOrders();
 };
@@ -1455,7 +1422,7 @@ byId('ordersList').onchange=async e=>{
         const stockPreviewBadge = stockVal === null ? '' : (
           stockVal === 0
             ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold" style="background: rgba(184,67,85,0.12); color: #B84355;">Hết hàng</span>`
-            : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background: ${stockVal <= 5 ? 'rgba(217,119,6,0.14)' : 'var(--accent-soft)'}; color: ${stockVal <= 5 ? '#B45309' : 'var(--accent)'};">${stockVal <= 5 ? 'Sắp hết: ' : ''}Còn ${stockVal} ${unitShort}</span>`
+            : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background: ${stockVal <= 5 ? 'rgba(217,119,6,0.14)' : 'var(--accent-soft)'}; color: ${stockVal <= 5 ? '#B45309' : 'var(--accent)'};">${stockVal <= 5 ? 'Sắp hết: ' : ''}Còn ${stockVal} ${safe(unitShort)}</span>`
         );
         const desc = document.getElementById('fShortDesc').value.trim() || 'Mô tả hương vị, độ giòn ngọt và đặc trưng thu hoạch tại vườn Tuấn Sơn sẽ hiển thị ở đây.';
 
@@ -1472,8 +1439,8 @@ byId('ordersList').onchange=async e=>{
             <p class="text-xs leading-relaxed m-0" style="color: var(--text-muted);">${safe(desc)}</p>
             <div class="pt-3 border-t flex items-center justify-between" style="border-color: var(--border);">
               <div>
-                <div class="font-mono-num font-bold text-lg whitespace-nowrap" style="color: var(--accent);">${formatVND(price)}<span class="text-xs font-semibold opacity-80">${priceUnit}</span></div>
-                <div class="font-mono-num text-xs line-through whitespace-nowrap" style="color: var(--text-muted);">${formatVND(origPrice)}${priceUnit}</div>
+                <div class="font-mono-num font-bold text-lg whitespace-nowrap" style="color: var(--accent);">${formatVND(price)}<span class="text-xs font-semibold opacity-80">${safe(priceUnit)}</span></div>
+                <div class="font-mono-num text-xs line-through whitespace-nowrap" style="color: var(--text-muted);">${formatVND(origPrice)}${safe(priceUnit)}</div>
               </div>
               <span class="px-4 py-2 rounded-full text-xs font-semibold text-white" style="background: var(--accent);">Mua hàng</span>
             </div>
@@ -1508,11 +1475,11 @@ byId('ordersList').onchange=async e=>{
                     <span>•</span>
                     <span>${safe(p.unit)}</span>
                     <span>•</span>
-                    <span class="font-mono-num font-bold" style="color: var(--accent);">${formatVND(p.price)}${getPriceUnitLabel(p)}</span>
+                    <span class="font-mono-num font-bold" style="color: var(--accent);">${formatVND(p.price)}${safe(getPriceUnitLabel(p))}</span>
                     <span>•</span>
                     <span class="font-mono-num">Brix ${Number(p.brix).toFixed(1)}°</span>
                     ${(p.stock !== null && p.stock !== undefined && p.stock !== '')
-                      ? `<span>•</span><span class="font-mono-num font-semibold" style="color: ${Number(p.stock) === 0 ? '#B84355' : (Number(p.stock) <= 5 ? '#B45309' : 'var(--accent)')};">${Number(p.stock) === 0 ? 'Hết hàng' : `Còn ${Number(p.stock)} ${getPriceUnitLabel(p).replace(/^\//, '') || 'kg'}`}</span>`
+                      ? `<span>•</span><span class="font-mono-num font-semibold" style="color: ${Number(p.stock) === 0 ? '#B84355' : (Number(p.stock) <= 5 ? '#B45309' : 'var(--accent)')};">${Number(p.stock) === 0 ? 'Hết hàng' : `Còn ${Number(p.stock)} ${safe(getPriceUnitLabel(p).replace(/^\//, '') || 'kg')}`}</span>`
                       : ''}
                   </div>
                 </div>
@@ -1728,7 +1695,7 @@ byId('ordersList').onchange=async e=>{
         byId('submitBtn').disabled=true;
         let saved;
         try{
-          saved=await sheetPost({action:'saveProduct',secret:state.secret,product:obj},null);
+          saved=await sheetPost({action:'saveProduct',token:state.token,product:obj},null);
         }finally{
           productBusy=false;form.inert=false;byId('submitBtn').disabled=false;
         }
@@ -1779,7 +1746,7 @@ byId('ordersList').onchange=async e=>{
         if (confBtn) {if(!await readyToWrite('Xóa sản phẩm'))return;
           const id = confBtn.dataset.confirmDel;
           confBtn.disabled=true;productBusy=true;
-          const deleted=await sheetPost({action:'deleteProduct',secret:state.secret,id},null);
+          const deleted=await sheetPost({action:'deleteProduct',token:state.token,id},null);
           confBtn.disabled=false;productBusy=false;
           if(!deleted)return;
           const target = products.find(p => String(p.id) === id);
@@ -1860,78 +1827,18 @@ byId('ordersList').onchange=async e=>{
 
       /* ==================== GOOGLE SHEETS API SYNC ==================== */
       
-let writeVerified=false, productBusy=false, provisionalID='', accessPending=null;
-const box=byId('accessBox'),codeField=byId('accessKey');
+let productBusy=false,provisionalID='';
 function productMessage(message='',kind='info'){
   byId('saveNotice').dataset.state=kind;
   byId('saveNotice').textContent=message;
 }
-function paintWrite(){
-  const label=!state.secret?'Chỉ đọc · Chưa nhập mã':writeVerified?'Đã xác minh mã quản trị':'Đã nhập mã · Chưa xác minh';
-  for(const id of ['writeMode','editPanelState']){
-    byId(id).textContent=label;
-    byId(id).classList.toggle('on',!!state.secret&&writeVerified);
-  }
-  byId('productAccess').textContent=state.secret?'Đổi mã':'Nhập mã quản trị';
-  byId('forgetAccess').hidden=!state.secret;
-}
-function keepCode(key,checked=false){
-  if(state.secret!==key){
-    hideOrders();
-    if(state.secret)setPhotoList(feedbackPhotos.filter(i=>String(i.id)!=='fb-mxyf4sx3'));
-    syncNote(key?'Đã nhập mã. Bấm Lưu & kiểm tra mã để xác minh.':'Đã bỏ mã quản trị.');
-  }
-  state.secret=key;
-  byId('cfgSecret').value=key;
-  writeVerified=!!key&&checked;
-  paintWrite();photoUI();
-}
 function busyWriting(){
-  if(productBusy||editingOrder||loadingSheet||photosBusy||accessPending){
+  if(productBusy||editingOrder||loadingSheet||photosBusy){
     showToast('Chờ thao tác hiện tại hoàn tất.');return true
   }
   return false;
 }
-function askCode(title,action){
-  if(box.open||accessPending)return Promise.resolve(false);
-  byId('accessTitle').textContent=title;
-  byId('accessGo').textContent=action;
-  codeField.value='';codeField.setCustomValidity('');
-  box.querySelector('details').open=false;
-  const start=photoSession;
-  return new Promise(resolve=>{
-    accessPending={resolve,start};
-    box.showModal();codeField.focus();
-  });
-}
-function answerCode(key=''){
-  const pending=accessPending;
-  if(!pending)return;
-  accessPending=null;codeField.value='';
-  if(box.open)box.close();
-  const allowed=pending.start===photoSession&&!!key;
-  if(allowed)keepCode(key);
-  pending.resolve(allowed);
-}
-byId('accessCancel').onclick=()=>answerCode();
-box.oncancel=e=>{e.preventDefault();answerCode()};
-codeField.oninput=()=>codeField.setCustomValidity('');
-byId('accessForm').onsubmit=e=>{
-  e.preventDefault();
-  const key=codeField.value.trim();
-  if(!key){codeField.setCustomValidity('Vui lòng nhập mã.');codeField.reportValidity();return}
-  answerCode(key);
-};
-byId('productAccess').onclick=async()=>{
-  if(!busyWriting()&&await askCode('Mã quản trị Google Sheets','Dùng trong phiên này'))productMessage('Bấm Lưu để gửi sản phẩm và kiểm tra mã.');
-};
-byId('forgetAccess').onclick=()=>{if(!busyWriting()){keepCode('');productMessage('Đã bỏ mã khỏi phiên này.');syncFromSheet()}};
-async function readyToWrite(action){
-  if(busyWriting())return false;
-  if(!state.apiUrl){showToast('Thiếu URL Apps Script. Kiểm tra mục Đồng bộ dữ liệu.');return false}
-  if(state.secret)return true;
-  return askCode('Cần mã để '+action.toLocaleLowerCase('vi'),action);
-}
+async function readyToWrite(){return !!state.token&&!busyWriting()}
 async function preparePicture(obj){
   const src=obj.image;
   if(!src||src.length<=48000)return;
@@ -1947,36 +1854,19 @@ function reportSave(message,product){
 }
 async function sheetPost(payload,okMsg){
   const product=payload.action==='saveProduct'?payload.product:null;
-  const guarded='secret' in payload;
   const url=state.apiUrl,session=photoSession;
-  const valid=()=>session===photoSession&&state.apiUrl===url;
-  if(!url||guarded&&!payload.secret)return reportSave('Thiếu mã hoặc đường dẫn Apps Script.',product);
+  const valid=()=>session===photoSession&&!!state.token&&payload.token===state.token;
+  if(!valid())return false;
   if(product){
     try{await preparePicture(product)}catch{return reportSave('Ảnh quá lớn hoặc không đọc được. Hãy chọn ảnh khác. Chưa gửi sản phẩm.',true)}
   }
   if(!valid())return false;
   try {
-    const res=await fetch(url,{signal:AbortSignal.timeout(20000),method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
-    const result=await res.json();
+    const result=await apiRequest(payload);
     if(!valid())return false;
-    if(!res.ok||result?.ok!==true){
-      const msg=simple(result?.error||result?.message||'');
-      if(result?.api==='vuon-4'&&['setup','large','missing','duplicate','busy','invalid','failed'].includes(result.code)){
-        if(result.code==='setup')keepCode('');
-        return reportSave(result.error,product);
-      }
-      if(guarded&&([401,403].includes(res.status)||/secret|unauth|forbidden|denied|password|quyen|quan tri|sai ma|mat khau|token|xac thuc/.test(msg))){
-        keepCode('');
-        return reportSave('Apps Script từ chối quyền ghi. Kiểm tra ADMIN_SECRET và bấm lưu lại.',product);
-      }
-      if(guarded&&!writeVerified)keepCode('');
-      return reportSave(/action|khong ho tro|not supported/.test(msg)?
-        'Apps Script chưa hỗ trợ '+payload.action+'. Kiểm tra bản triển khai.':
-        'Google Sheets từ chối thay đổi. Kiểm tra mã, quyền ghi và dữ liệu trong Apps Script.',product);
-    }
     if(product||payload.action==='deleteProduct'){
       if(product)productMessage('Đang đọc lại sản phẩm từ Google Sheets…');
-      const read=await fetch(url+'?action=getProducts',{cache:'no-store',signal:AbortSignal.timeout(20000)});
+      const read=await fetch(url+'?action=getProducts&ts='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(20000)});
       const check=await read.json();
       if(!valid())return false;
       if(!read.ok||check?.ok!==true||!Array.isArray(check.products))throw Error('unverified');
@@ -1991,12 +1881,12 @@ async function sheetPost(payload,okMsg){
         }
       }else if(matches.length)return reportSave('Sản phẩm vẫn còn trên Google Sheets. Kiểm tra hàm deleteProduct.',false);
     }
-    if(guarded&&payload.secret===state.secret)keepCode(state.secret,true);
-    setSheetStatus(true,guarded?'Đã ghi lên Google Sheets':'Đã gửi đơn hàng');
+    setSheetStatus(true,'Đã ghi lên Google Sheets');
     if(okMsg)showToast(okMsg);
     return true;
-  }catch{
+  }catch(err){
     if(!valid())return false;
+    if(err.rejected)return reportSave(err.message,product);
     return reportSave('Chưa xác nhận được thay đổi. Kiểm tra kết nối và tải lại từ Sheets trước khi thử lại.',product);
   }
 }
@@ -2022,99 +1912,14 @@ function hideOrders(){
   orders=[];ordersReady=false;
   renderKPIs();renderOrders();
 }
-function syncError(reason){
-  if(reason==='setup')return 'Chưa thiết lập. Chạy caiDatVuon trong dự án Apps Script gắn với đúng bảng tính.';
-  if(reason==='unauthorized')return 'Mã không đúng. Lấy ADMIN_SECRET trong Cài đặt dự án của Apps Script.';
-  if(reason==='legacy')return 'API cũ hoặc sai URL. Cập nhật bản triển khai Apps Script lên phiên bản mới rồi kiểm tra lại đường dẫn /exec.';
-  return 'Không xác minh được. Kiểm tra URL /exec, quyền của Web App và kết nối mạng.';
-}
-async function syncFromSheet(showNotice=false){
-  if(!state.apiUrl||loadingSheet||editingOrder||photosBusy||productBusy||accessPending)return;
-  const url=state.apiUrl, key=state.secret, session=photoSession;
-  const current=()=>session===photoSession&&url===state.apiUrl&&key===state.secret;
-  loadingSheet=true;
-  byId('fresh').disabled=true;byId('saveApiCfgBtn').disabled=true;
-  photoUI();drawPricePoster();
-  const pending=key?'Đang kiểm tra mã…':'Đang tải từ Google Sheets…';
-  setSheetStatus(false,pending);syncNote(pending);
-  try{
-    const opts={cache:'no-store',signal:AbortSignal.timeout(20000),credentials:'omit'};
-    if(key)Object.assign(opts,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'adminSync',secret:key})});
-    const res=await fetch(key?url:url+'?action=all',opts);
-    const data=await res.json();
-    if(!current())return;
-    if(data?.api!=='vuon-4'&&key)throw Error('legacy');
-    if(!res.ok||!data?.ok||!Array.isArray(data.products)||!Array.isArray(data.feedback))throw Error(data?.code||'failed');
-    if(key&&(data.admin!==true||!Array.isArray(data.orders)))throw Error('failed');
-    products=data.products.map(p=>({...p,image:String(p.image||'').trim()||PRESET_IMAGES[0].src,profile:p.profile||{sweet:90,juicy:90,aroma:88,crisp:90}}));
-    orders=key?data.orders:[];ordersReady=!!key;
-    setPhotoList(data.feedback);photoMessage('');
-    if(key)keepCode(key,true);
-    saveAll();syncCategorySelects();renderKPIs();renderOrders();
-    if(state.activeTab==='inventory')renderInventory();
-    const old=data.api!=='vuon-4';
-    const message=old?syncError('legacy'):key?'Mã hợp lệ. Đã tải dữ liệu quản trị. Bạn có thể thêm, sửa và xóa.':'Đã tải sản phẩm. Nhập ADMIN_SECRET và bấm Lưu & kiểm tra mã để mở dữ liệu quản trị.';
-    setSheetStatus(!old,old?'Cần cập nhật API':key?'Đã xác minh mã':'Đã tải từ Sheets');
-    syncNote(message,old);paintWrite();
-    if(showNotice||old)showToast(message);
-    return true;
-  }catch(err){
-    if(!current())return;
-    if(key)keepCode('');
-    const message=syncError(err.message);
-    setSheetStatus(false,key?'Chưa xác minh được mã':'Chưa tải được dữ liệu');
-    syncNote(message,true);if(showNotice||key)showToast(message);
-    return false;
-  }finally{
-    loadingSheet=false;byId('fresh').disabled=false;byId('saveApiCfgBtn').disabled=false;
-    photoUI();drawPricePoster();if(!manual.classList.contains('hidden'))fillChoices();
-    if(session!==photoSession&&!byId('adminAppShell').classList.contains('hidden'))syncFromSheet();
-  }
-}
-byId('loadPrivate').onclick=async()=>{
-  if(busyWriting())return;
-  if(!state.secret&&!await askCode('Xem đơn hàng','Kiểm tra mã'))return;
-  await syncFromSheet(true);
-};
-
-document.getElementById('sidebarRefreshBtn').addEventListener('click', () => syncFromSheet(true));
-
-      document.getElementById('syncNowBtn').addEventListener('click', () => syncFromSheet(true));
-
-      document.getElementById('saveApiCfgBtn').addEventListener('click', () => {
-        if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(byId('cfgApiUrl').value.trim()))return showToast('Kiểm tra URL Google Apps Script.');
-        if(busyWriting())return;
-        if(state.apiUrl!==byId('cfgApiUrl').value.trim()){
-          if(state.secret===byId('cfgSecret').value.trim())byId('cfgSecret').value='';
-          setPhotoList([]);photoMessage('');
-        }
-        state.apiUrl=byId('cfgApiUrl').value.trim();
-        keepCode(byId('cfgSecret').value.trim(),state.secret===byId('cfgSecret').value.trim()&&writeVerified);
-        try {
-          localStorage.setItem('buoi_tuanson_api_cfg', JSON.stringify({apiUrl:state.apiUrl}));
-        } catch (_) {}
-        
-        syncFromSheet(true);
-      });
-
       document.getElementById('seedSheetBtn').addEventListener('click', async () => {
         if(!await readyToWrite('Tiếp tục')||!confirm('Ghi sản phẩm mẫu lên bảng tính? Sản phẩm cùng mã có thể bị thay thế.'))return;showToast('Đang gửi sản phẩm mẫu…');
         for (const p of DEFAULT_PRODUCTS) {
-          if(!(await sheetPost({ action: 'saveProduct', secret: state.secret, product: { ...p, image: '' } }, null)))return;
+          if(!(await sheetPost({ action: 'saveProduct', token: state.token, product: { ...p, image: '' } }, null)))return;
         }
         showToast('Đã đẩy xong 6 sản phẩm mẫu lên Sheet!');
         syncFromSheet(false);
       });
-
-      /* ==================== INIT ==================== */
-      try {
-        const cfg = JSON.parse(localStorage.getItem('buoi_tuanson_api_cfg') || 'null');
-        if (cfg && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.apiUrl)) {
-          state.apiUrl = cfg.apiUrl;
-          document.getElementById('cfgApiUrl').value = cfg.apiUrl;
-        }
-        if(cfg?.secret)localStorage.setItem('buoi_tuanson_api_cfg',JSON.stringify({apiUrl:state.apiUrl}));
-      } catch (_) {}
 
       applyTheme();
       if (window.lucide) window.lucide.createIcons();
@@ -2189,8 +1994,7 @@ function photoMessage(msg,bad=false){
 }
 function photoUI(){
   byId('fbMode').textContent=loadingSheet?'Đang tải ảnh từ Google Sheets…':
-    photosBusy?'Đang xử lý ảnh…':state.secret?'Đã nhập mã quản trị cho phiên này.':
-    'Đang xem ảnh công khai. Mở Cài đặt để kiểm tra mã và xem cả ảnh đã ẩn.';
+    photosBusy?'Đang xử lý ảnh…':'Bạn có thể đăng hoặc xóa ảnh trong phiên này.';
   byId('clearFeedbackBtn').disabled=!feedbackPhotos.length||loadingSheet||photosBusy;
   document.querySelectorAll('[data-del-fb],#feedbackUploadForm button').forEach(el=>el.disabled=loadingSheet||photosBusy);
 }
@@ -2200,7 +2004,7 @@ function setPhotoList(items){
 }
 function askPhoto(mode,items=[],file=null){
   if(photosBusy||loadingSheet||editingOrder||productBusy||fbDialog.open)return showToast('Vui lòng chờ đồng bộ xong.');
-  if(!state.apiUrl){switchTab('sync');return showToast('Hãy nhập đường dẫn Apps Script.')}
+  if(!state.token)return;
   const upload=mode==='upload',bulk=mode==='all';
   if(!upload && !items.length)return;
   if(!upload && items.some(item=>!photoKey(item)||feedbackPhotos.filter(p=>photoKey(p)===photoKey(item)).length!==1)){
@@ -2222,13 +2026,7 @@ function askPhoto(mode,items=[],file=null){
   byId('fbDo').dataset.upload=upload;
   byId('fbDo').textContent=upload?'Đăng ảnh':bulk?'Xóa '+items.length+' ảnh':'Xóa ảnh';
   byId('fbError').textContent='';
-  codePrompt(!state.secret);
-  fbDialog.showModal();
-  byId(state.secret?'fbCancel':'fbCode').focus();
-}
-function codePrompt(show){
-  byId('fbCodeBox').hidden=!show;byId('fbCode').required=show;
-  byId('fbChangeKey').hidden=show;byId('fbCode').value='';
+  fbDialog.showModal();byId('fbCancel').focus();
 }
 function busyPhoto(on){
   photosBusy=on;photoUI();
@@ -2236,8 +2034,7 @@ function busyPhoto(on){
   fbDialog.setAttribute('aria-busy',String(on));
   byId('fbError').dataset.loading=on;
 }
-byId('fbChangeKey').onclick=()=>{codePrompt(true);byId('fbCode').focus()};
-byId('fbSettings').onclick=()=>{switchTab('sync');byId('cfgSecret').focus()};
+byId('fbSettings').onclick=()=>switchTab('sync');
 byId('fbX').onclick=byId('fbCancel').onclick=()=>{if(!photosBusy)fbDialog.close()};
 fbDialog.oncancel=e=>{if(photosBusy)e.preventDefault()};
 fbDialog.onclose=()=>{byId('fbSelection').replaceChildren();byId('fbConfirm').reset();photoTask=null};
@@ -2252,24 +2049,15 @@ fbForm.onsubmit=e=>{
   if(file)askPhoto('upload',[],file);
 };
 async function requestPhotos(url,post){
-  const opts={signal:AbortSignal.timeout(20000),cache:'no-store',credentials:'omit'};
-  if(post)Object.assign(opts,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(post)});
-  const response=await fetch(post?url:url+'?action=all',opts);
-  const result=await response.json();
-  if(!response.ok||result?.ok!==true){
-    const err=new Error('Rejected');
-    err.reason=String(result?.error||result?.message||'');
-    err.rejected=true;throw err;
-  }
-  if((!post||post.action==='adminFeedback') && !Array.isArray(result.feedback))throw new Error('No photo list');
-  return result.feedback;
+  const data=await apiRequest(post);
+  if(post.action==='adminFeedback'&&!Array.isArray(data.feedback))throw Error('photos');
+  return data.feedback;
 }
 byId('fbConfirm').onsubmit=async event=>{
   event.preventDefault();
   const task=photoTask;
   if(!task||photosBusy||task.url!==state.apiUrl||task.session!==photoSession)return;
-  const err=byId('fbError'),secret=byId('fbCodeBox').hidden?state.secret:byId('fbCode').value.trim();
-  if(!secret){err.textContent='Nhập ADMIN_SECRET để tiếp tục.';return}
+  const err=byId('fbError'),token=state.token;if(!token)return;
   if(loadingSheet||editingOrder){err.textContent='Hãy chờ đồng bộ xong rồi thử lại.';return}
   const upload=task.mode==='upload', alive=()=>task.session===photoSession&&state.apiUrl===task.url;
   let sent=0,acked=0,added,issue,latest;
@@ -2281,39 +2069,37 @@ byId('fbConfirm').onsubmit=async event=>{
       added={id:'fb-'+Date.now().toString(36),image,caption:task.caption,date:new Date().toISOString()};
       if(!alive())return;
       sent++;err.textContent='Đang đăng ảnh…';
-      await requestPhotos(task.url,{action:'saveFeedback',secret,item:added});acked++;
+      await requestPhotos(task.url,{action:'saveFeedback',token,item:added});acked++;
     }else{
       // Never delete blind from an offline copy or expand a selection during a bulk operation.
-      const current=await requestPhotos(task.url,{action:'adminFeedback',secret});
+      const current=await requestPhotos(task.url,{action:'adminFeedback',token});
       if(!alive())return;
       const same=targets.every(t=>{
         const found=current.filter(i=>photoKey(i)===photoKey(t));
         return found.length===1&&found[0].image===t.image;
       });
       if(!same || (task.mode==='all' && current.length!==targets.length)){
-        keepCode(secret,true);setPhotoList(current);fbDialog.close();
+        setPhotoList(current);fbDialog.close();
         return photoMessage('Danh sách đã thay đổi. Chưa gửi lệnh xóa. Hãy chọn lại ảnh.',true);
       }
       for(const t of targets){
         if(!alive())return;
         err.textContent='Đang xóa ảnh '+(++sent)+' / '+targets.length+'…';
-        await requestPhotos(task.url,{action:'deleteFeedback',secret,id:photoKey(t)});acked++;
+        await requestPhotos(task.url,{action:'deleteFeedback',token,id:photoKey(t),expectedImage:t.image});acked++;
       }
     }
   }catch(ex){issue=ex}
   finally{
     if(alive()&&sent){
       err.textContent='Đang kiểm tra lại Google Sheets…';
-      try{latest=await requestPhotos(task.url,{action:'adminFeedback',secret})}catch(_){}
+      try{latest=await requestPhotos(task.url,{action:'adminFeedback',token})}catch(_){}
     }
     busyPhoto(false);
   }
   if(!alive()||(!sent&&!issue))return;
   const missing=latest?targets.filter(t=>!latest.some(i=>photoKey(i)===photoKey(t))).length:0;
   const verified=latest&&(upload?latest.some(i=>photoKey(i)===added.id):missing===targets.length);
-  const badKey=issue?.rejected&&/secret|unauth|forbidden|denied|password|quyen|quan tri|khong hop le|sai ma|mat khau|token|xac thuc/i.test(simple(issue.reason));
-  if(badKey)keepCode('');
-  if(!badKey&&latest){keepCode(secret,true);setPhotoList(latest)}
+  if(latest)setPhotoList(latest);
   if(verified&&!issue){
     fbDialog.close();if(upload)fbForm.reset();
     const message=upload?'Đã đăng ảnh lên Google Sheets.':'Đã xóa '+missing+' ảnh và kiểm tra lại trên Google Sheets.';
@@ -2329,12 +2115,7 @@ byId('fbConfirm').onsubmit=async event=>{
       'Google Sheets không còn '+missing+'/'+targets.length+' ảnh đã chọn. Hãy kiểm tra các ảnh còn lại.',true);
   }
   if(issue?.rejected){
-    codePrompt(true);
-    err.textContent=badKey?'Google Sheets từ chối mã. Hãy kiểm tra ADMIN_SECRET của Apps Script rồi nhập lại.':
-       /action|not supported|khong ho tro/i.test(simple(issue.reason))?
-       'Apps Script chưa hỗ trợ '+(upload?'saveFeedback':'deleteFeedback')+'. Kiểm tra phiên bản triển khai.':
-       'Google Sheets từ chối thay đổi. Kiểm tra ADMIN_SECRET và quyền ghi của Apps Script.';
-    byId('fbCode').focus();
+    err.textContent=issue.reason||'Google Sheets từ chối thay đổi. Hãy tải lại rồi thử lại.';
   }else if(!sent){
     err.textContent=upload?'Không đọc được ảnh. Hãy thử JPG, PNG hoặc WebP khác.':'Chưa lấy được danh sách từ Google Sheets. Chưa gửi lệnh xóa.';
   }else{
@@ -2625,162 +2406,128 @@ byId('downloadPosterBtn').onclick=()=>{
   },'image/png')
 };
 
-      document.addEventListener('garden-open',()=>{
-        paintWrite();loadAll();syncCategorySelects();applyTheme();renderKPIs();renderPresets();renderLivePreview();renderFeedbackAdmin();switchTab('home');syncFromSheet(false)
-      });
-      document.addEventListener('garden-close',()=>{photoSession++;answerCode();keepCode('');hideOrders();manual.reset();resetForm();setPhotoList([]);byId('fbSelection').replaceChildren();
-        if(fbDialog.open)fbDialog.close();byId('fbCode').value='';
-        if(byId('psFull').open)byId('psFull').close();photoMessage('');});
-    })();
-  </script>
+const formLogin=byId('adminLoginForm'), warning=byId('loginErrorMsg');
+const submitLogin=formLogin.querySelector('[type=submit]');
+const sessionName='garden5:'+DEFAULT_API_URL.split('/').at(-2);
+const updateNeeded='Máy chủ đang dùng phiên bản cũ. Cập nhật Apps Script 5 trong mục Quản lý bản triển khai, chọn Phiên bản mới rồi thử lại.';
+const offline='Không kết nối được với Google Sheets. Kiểm tra mạng và quyền truy cập ứng dụng web rồi thử lại.';
+let authBusy=false, expiryTimer, resumeTab=null;
+function alertLogin(msg=''){
+  warning.textContent=msg;warning.classList.toggle('hidden',!msg);
+}
+function forgetLogin(){
+  try{sessionStorage.removeItem(sessionName)}catch{}
+  for(const k of ['buoi_tuanson_admin_auth_v1','buoi_tuanson_api_cfg']){
+    try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch{}
+  }
+}
+function lockUI(message='',expired=false){
+  clearTimeout(expiryTimer);photoSession++;state.token='';forgetLogin();
+  resumeTab=expired?state.activeTab:null;
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  byId('adminAppShell').classList.add('hidden');
+  byId('adminLoginOverlay').classList.remove('hidden');
+  hideOrders();setPhotoList([]);manual.reset();fbForm.reset();
+  if(!expired)resetForm();
+  byId('fbSelection').replaceChildren();photoMessage('');byId('toastStack').replaceChildren();
+  alertLogin(message);byId('loginPass').focus();
+}
+async function apiRequest(body){
+  const res=await fetch(DEFAULT_API_URL,{cache:'no-store',method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:AbortSignal.timeout(30000)});
+  const data=await res.json();
+  if(!res.ok||data?.api!=='vuon-5'||data.ok!==true){
+    const err=new Error(data?.api!=='vuon-5'?updateNeeded:data.error||offline);
+    err.rejected=true;err.reason=err.message;err.code=data?.code;
+    if(body.token&&body.token===state.token&&['unauthorized','setup'].includes(err.code))lockUI(err.message,true);
+    throw err;
+  }
+  return data;
+}
+function showData(data){
+  if(!data.admin||!Array.isArray(data.products)||!Array.isArray(data.orders)||!Array.isArray(data.feedback))throw Error('invalid');
+  products=data.products.map(p=>({...p,image:String(p.image||'').trim()||PRESET_IMAGES[0].src,profile:p.profile||{sweet:90,juicy:90,aroma:88,crisp:90}}));
+  ordersReady=true;orders=data.orders;setPhotoList(data.feedback);photoMessage('');
+  saveAll();syncCategorySelects();renderKPIs();renderOrders();
+  if(state.activeTab==='inventory')renderInventory();
+  setSheetStatus(true,'Đã đồng bộ Google Sheets');
+  syncNote('Đã đăng nhập. Bạn có thể đăng sản phẩm và quản lý ảnh.');
+  byId('writeMode').textContent='Quyền quản trị';byId('writeMode').classList.add('on');
+  clearTimeout(expiryTimer);
+  expiryTimer=setTimeout(()=>lockUI('Phiên đã hết hạn. Đăng nhập lại để tiếp tục.',true),Math.max(0,data.expiry-data.serverNow));
+}
+async function syncFromSheet(notify=false){
+  if(!state.token||busyWriting())return;
+  const token=state.token;
+  loadingSheet=true;byId('fresh').disabled=true;photoUI();drawPricePoster();
+  setSheetStatus(false,'Đang tải dữ liệu…');
+  try{
+    const data=await apiRequest({action:'adminSync',token});
+    if(token!==state.token)return;
+    showData(data);if(notify)showToast('Đã tải dữ liệu mới nhất.');
+  }catch(err){
+    if(token!==state.token)return;
+    const message=err.rejected?err.message:offline;
+    setSheetStatus(false,'Chưa cập nhật được');syncNote(message,true);showToast(message);
+  }finally{
+    loadingSheet=false;byId('fresh').disabled=false;photoUI();drawPricePoster();
+    if(!manual.classList.contains('hidden'))fillChoices();
+  }
+}
+for(const id of ['loadPrivate','sidebarRefreshBtn','syncNowBtn'])byId(id).onclick=()=>syncFromSheet(true);
+async function startLogin(saved=''){
+  if(authBusy)return;
+  authBusy=true;alertLogin();submitLogin.disabled=true;
+  const remember=!!saved||byId('loginRemember').checked;
+  const user=byId('loginUser').value.trim(),password=byId('loginPass').value;
+  submitLogin.textContent='Đang kết nối…';
+  try{
+    let token=saved;
+    if(!token){
+      const check=await fetch(DEFAULT_API_URL+'?action=getProducts&probe=5&ts='+Date.now(),{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(16000)});
+      const status=await check.json();
+      if(status?.api!=='vuon-5'){alertLogin(updateNeeded);return}
+      if(!status.ok){alertLogin(status.error||offline);return}
+      submitLogin.textContent='Đang đăng nhập…';
+      token=(await apiRequest({action:'login',user,password})).token;
+      byId('loginPass').value='';
+    }
+    if(!/^[a-f0-9]{64}$/.test(token))throw Error('invalid');
+    submitLogin.textContent='Đang tải kho và ảnh…';
+    const data=await apiRequest({action:'adminSync',token});
+    if(!data.admin||!Number.isFinite(data.serverNow)||!Number.isFinite(data.expiry))throw Error('invalid');
+    loadAll();applyTheme();showData(data);renderPresets();renderLivePreview();
+    switchTab(resumeTab||'home');resumeTab=null;state.token=token;
+    forgetLogin();if(remember)try{sessionStorage.setItem(sessionName,token)}catch{}
+    byId('adminLoginOverlay').classList.add('hidden');
+    byId('adminAppShell').classList.remove('hidden');formLogin.reset();
+    byId('loginPass').type='password';byId('toggleLoginPassBtn').textContent='Hiện';
+    if(window.lucide)window.lucide.createIcons();
+  }catch(err){
+    if(saved)forgetLogin();
+    alertLogin(err.rejected?err.message:offline);byId('loginPass').focus();
+  }finally{
+    authBusy=false;submitLogin.disabled=false;submitLogin.textContent='Đăng nhập Admin';
+  }
+}
+byId('toggleLoginPassBtn').onclick=()=>{
+  const field=byId('loginPass'), reveal=field.type==='password';
+  field.type=reveal?'text':'password';byId('toggleLoginPassBtn').textContent=reveal?'Ẩn':'Hiện';
+  byId('toggleLoginPassBtn').setAttribute('aria-label',reveal?'Ẩn mật khẩu':'Hiện mật khẩu');
+};
+formLogin.onsubmit=event=>{event.preventDefault();startLogin()};
+byId('adminLogoutBtn').onclick=async()=>{
+  const token=state.token;if(!token)return;
+  lockUI('Đang kết thúc phiên…');submitLogin.disabled=true;authBusy=true;
+  try{await apiRequest({action:'logout',token});alertLogin()}
+  catch{alertLogin('Đã thoát trên máy này. Chưa xác nhận được việc kết thúc phiên trên máy chủ.')}
+  finally{submitLogin.disabled=false;authBusy=false}
+};
+let savedSession='';
+try{savedSession=sessionStorage.getItem(sessionName)||''}catch{}
+forgetLogin();
+if(savedSession)startLogin(savedSession);
 
-  <script>
-    (function () {
-      'use strict';
-      const ADMIN_USER = 'admin';
-      const ADMIN_PASS_HASH = '73ee109f6799c3613fa09e5aee00d4a393c808e236d95ec62eadf2071c9cce38';
-      const AUTH_KEY = 'buoi_tuanson_admin_auth_v1';
-
-      function safeGet(store, k) {
-        try { return store.getItem(k); } catch (_) { return null; }
-      }
-      function safeSet(store, k, v) {
-        try { store.setItem(k, v); } catch (_) {}
-      }
-      function safeRemove(store, k) {
-        try { store.removeItem(k); } catch (_) {}
-      }
-
-      // Pure-JS SHA-256 fallback (chạy được cả trên file:// và iframe không có crypto.subtle)
-      function sha256Fallback(ascii) {
-        function rightRotate(v, amt) { return (v >>> amt) | (v << (32 - amt)); }
-        const maxWord = Math.pow(2, 32);
-        let i, j, result = '';
-        const words = [], asciiBitLength = ascii.length * 8;
-        let hash = sha256Fallback.h = sha256Fallback.h || [];
-        const k = sha256Fallback.k = sha256Fallback.k || [];
-        let primeCounter = k.length, isComposite = {};
-        for (let candidate = 2; primeCounter < 64; candidate++) {
-          if (!isComposite[candidate]) {
-            for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
-            hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
-            k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
-          }
-        }
-        ascii += '\x80';
-        while (ascii.length % 64 - 56) ascii += '\x00';
-        for (i = 0; i < ascii.length; i++) {
-          j = ascii.charCodeAt(i);
-          words[i >> 2] |= j << ((3 - i) % 4) * 8;
-        }
-        words[words.length] = ((asciiBitLength / maxWord) | 0);
-        words[words.length] = (asciiBitLength);
-        for (j = 0; j < words.length;) {
-          const w = words.slice(j, j += 16), oldHash = hash.slice(0);
-          for (i = 0; i < 64; i++) {
-            const w15 = w[i - 15], w2 = w[i - 2];
-            const a = hash[0], e = hash[4];
-            const temp1 = hash[7]
-              + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
-              + ((e & hash[5]) ^ ((~e) & hash[6]))
-              + k[i]
-              + (w[i] = (i < 16) ? w[i] : (
-                w[i - 16]
-                + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
-                + w[i - 7]
-                + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
-              ) | 0);
-            const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
-              + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-            hash = [(temp1 + temp2) | 0].concat(hash);
-            hash[4] = (hash[4] + temp1) | 0;
-          }
-          for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
-        }
-        for (i = 0; i < 8; i++) {
-          for (j = 3; j + 1; j--) {
-            const b = (hash[i] >> (j * 8)) & 255;
-            result += ((b < 16) ? 0 : '') + b.toString(16);
-          }
-        }
-        return result;
-      }
-
-      async function sha256Hex(text) {
-        if (window.crypto && window.crypto.subtle) {
-          try {
-            const data = new TextEncoder().encode(text);
-            const hashBuf = await window.crypto.subtle.digest('SHA-256', data);
-            return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
-          } catch (_) {}
-        }
-        return sha256Fallback(unescape(encodeURIComponent(text)));
-      }
-
-      function unlockAdminUI() {
-        const overlay = document.getElementById('adminLoginOverlay');
-        const shell = document.getElementById('adminAppShell');
-        if (overlay) overlay.classList.add('hidden');
-        if (shell) shell.classList.remove('hidden');
-        if (window.lucide) window.lucide.createIcons();
-        document.dispatchEvent(new Event('garden-open'));
-      }
-
-      function lockAdminUI() {
-        document.dispatchEvent(new Event('garden-close'));
-        safeRemove(sessionStorage, AUTH_KEY);
-
-        safeRemove(localStorage, AUTH_KEY);
-        const overlay = document.getElementById('adminLoginOverlay');
-        const shell = document.getElementById('adminAppShell');
-        if (shell) shell.classList.add('hidden');
-        if (overlay) overlay.classList.remove('hidden');
-        const err = document.getElementById('loginErrorMsg');
-        if (err) err.classList.add('hidden');
-      }
-
-      const savedAuth = safeGet(sessionStorage, AUTH_KEY) || safeGet(localStorage, AUTH_KEY);
-      if (savedAuth === ADMIN_PASS_HASH) {
-        unlockAdminUI();
-      }
-
-      const togglePassBtn = document.getElementById('toggleLoginPassBtn');
-      if (togglePassBtn) {
-        togglePassBtn.addEventListener('click', () => {
-          const inp = document.getElementById('loginPass');
-          if (!inp) return;
-          const isPwd = inp.type === 'password';
-          inp.type = isPwd ? 'text' : 'password';
-          togglePassBtn.textContent = isPwd ? 'Ẩn' : 'Hiện';
-        });
-      }
-
-      const loginForm = document.getElementById('adminLoginForm');
-      if (loginForm) {
-        loginForm.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const u = (document.getElementById('loginUser').value || '').trim();
-          const p = document.getElementById('loginPass').value || '';
-          const remember = document.getElementById('loginRemember').checked;
-          const err = document.getElementById('loginErrorMsg');
-          const hash = await sha256Hex(p);
-          if (u === ADMIN_USER && hash === ADMIN_PASS_HASH) {
-            safeSet(sessionStorage, AUTH_KEY, hash);
-            if (remember) safeSet(localStorage, AUTH_KEY, hash);
-            loginForm.reset();
-            if (err) err.classList.add('hidden');
-            unlockAdminUI();
-          } else {
-            if (err) {
-              err.textContent = 'Sai tài khoản hoặc mật khẩu. Vui lòng thử lại.';
-              err.classList.remove('hidden');
-            }
-          }
-        });
-      }
-
-      const logoutBtn = document.getElementById('adminLogoutBtn');
-      if (logoutBtn) logoutBtn.addEventListener('click', lockAdminUI);
     })();
   </script>
 </body>
